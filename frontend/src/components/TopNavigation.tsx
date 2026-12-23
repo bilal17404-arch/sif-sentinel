@@ -51,7 +51,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = () => {
   });
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200/80 px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+    <header className="h-16 bg-white border-b border-neutral-200 px-8 flex items-center justify-between sticky top-0 z-30">
       {/* Title & Breadcrumbs */}
       <div>
         <div className="text-[11px] font-medium text-slate-400 tracking-wide uppercase">
@@ -72,7 +72,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = () => {
             value={searchVal}
             onChange={(e) => setSearchVal(e.target.value)}
             placeholder="Search equipment, hazard, report ID..."
-            className="w-64 pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+            className="w-64 pl-9 pr-3 py-1.5 text-xs bg-neutral-50 border border-neutral-200 rounded-lg text-neutral-800 placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-300 focus:border-neutral-400 transition"
           />
         </form>
 
@@ -94,7 +94,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = () => {
 
         {/* User Profile */}
         <div className="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
-          <div className="w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-xs">
+          <div className="w-8 h-8 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-800 font-bold text-xs">
             SR
           </div>
           <div className="hidden sm:block text-left">

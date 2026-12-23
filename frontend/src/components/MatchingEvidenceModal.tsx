@@ -63,24 +63,24 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-hidden transform transition-all">
         {/* Header */}
-        <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-white border-b border-neutral-200 text-neutral-900 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400">
+            <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-700">
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-semibold">Candidate Hazard Matching Evidence</h2>
-              <p className="text-xs text-slate-400">
-                Comparing <span className="font-mono text-blue-300">{match.source_report_id}</span> ↔ <span className="font-mono text-blue-300">{match.matched_report_id}</span>
+              <h2 className="text-base font-semibold text-neutral-900">Candidate Hazard Matching Evidence</h2>
+              <p className="text-xs text-neutral-500">
+                Comparing <span className="font-mono font-semibold text-neutral-800">{match.source_report_id}</span> ↔ <span className="font-mono font-semibold text-neutral-800">{match.matched_report_id}</span>
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -101,7 +101,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Candidate Score</span>
-              <div className="text-xl font-bold text-blue-600 mt-1">
+              <div className="text-xl font-bold text-neutral-900 mt-1">
                 {(match.similarity_score * 100).toFixed(0)}%
               </div>
               <span className="text-[10px] text-slate-400">TF-IDF Cosine</span>
@@ -137,7 +137,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
           {/* Shared Hazard Keywords */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 flex items-center">
-              <Tag className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
+              <Tag className="w-3.5 h-3.5 mr-1.5 text-neutral-900" />
               Shared Hazard Keywords Detected
             </h4>
             {ev.shared_hazard_keywords && ev.shared_hazard_keywords.length > 0 ? (
@@ -145,7 +145,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
                 {ev.shared_hazard_keywords.map((kw, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-neutral-100 text-neutral-800 border border-neutral-200"
                   >
                     {kw}
                   </span>
@@ -180,7 +180,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
                 {onViewReport && (
                   <button
                     onClick={() => onViewReport(targetReport.id)}
-                    className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center space-x-1"
+                    className="text-neutral-900 hover:text-neutral-950 font-medium inline-flex items-center space-x-1"
                   >
                     <span>Inspect Full Report</span>
                     <ExternalLink className="w-3 h-3" />
@@ -208,7 +208,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
                 Safety Reviewer Decision & Feedback
               </h4>
               <span className="text-xs font-medium">
-                Current Status: <span className="font-semibold capitalize text-blue-700">{decision}</span>
+                Current Status: <span className="font-semibold capitalize text-neutral-800">{decision}</span>
               </span>
             </div>
 
@@ -237,8 +237,8 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
                 disabled={saving}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 border transition ${
                   decision === 'investigating'
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50 hover:text-blue-700'
+                    ? 'bg-neutral-900 text-white border-neutral-900 shadow-sm'
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-neutral-100 hover:text-neutral-900'
                 }`}
               >
                 <HelpCircle className="w-3.5 h-3.5" />
@@ -267,7 +267,7 @@ export const MatchingEvidenceModal: React.FC<MatchingEvidenceModalProps> = ({
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Document rationale, physical verification findings, or escalation actions..."
                 rows={2}
-                className="w-full text-xs rounded-lg border border-slate-300 p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full text-xs rounded-lg border border-slate-300 p-2.5 focus:ring-2 focus:ring-neutral-400 focus:border-neutral-400 outline-none"
               />
             </div>
 

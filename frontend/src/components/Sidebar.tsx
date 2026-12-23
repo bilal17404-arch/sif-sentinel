@@ -9,8 +9,7 @@ import {
   CheckSquare,
   TrendingUp,
   Settings,
-  Shield,
-  ExternalLink
+  Shield
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -26,26 +25,26 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800 min-h-screen">
+    <aside className="w-64 bg-white text-neutral-700 flex flex-col shrink-0 border-r border-neutral-200 min-h-screen">
       {/* Brand Header */}
-      <div className="h-16 flex items-center px-6 border-b border-slate-800/80 bg-slate-950/40">
-        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 mr-3 shrink-0">
+      <div className="h-16 flex items-center px-6 border-b border-neutral-200 bg-white">
+        <div className="w-9 h-9 rounded-xl bg-neutral-900 flex items-center justify-center text-white shadow-xs mr-3 shrink-0">
           <Shield className="w-5 h-5" />
         </div>
         <div>
           <div className="flex items-center space-x-1.5">
-            <span className="font-bold text-white tracking-tight text-sm">SIF SENTINEL</span>
-            <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded">
+            <span className="font-bold text-neutral-900 tracking-tight text-sm">SIF SENTINEL</span>
+            <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 bg-neutral-100 text-neutral-600 border border-neutral-200 rounded">
               v1.0
             </span>
           </div>
-          <span className="text-[11px] text-slate-400 block font-normal">Safety Intelligence</span>
+          <span className="text-[11px] text-neutral-500 block font-normal">Safety Intelligence</span>
         </div>
       </div>
 
       {/* Navigation List */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
           Core Platform
         </div>
         {navItems.map((item) => (
@@ -56,8 +55,8 @@ export const Sidebar: React.FC = () => {
             className={({ isActive }) =>
               `flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
                 isActive
-                  ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/30'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+                  ? 'bg-neutral-100 text-neutral-950 font-semibold border border-neutral-200/80 shadow-2xs'
+                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50 border border-transparent'
               }`
             }
           >
@@ -68,15 +67,15 @@ export const Sidebar: React.FC = () => {
       </nav>
 
       {/* System Status in footer */}
-      <div className="p-4 m-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-[11px]">
-        <div className="flex items-center justify-between text-slate-300 font-semibold mb-1">
+      <div className="p-4 m-3 rounded-xl bg-neutral-50 border border-neutral-200 text-[11px]">
+        <div className="flex items-center justify-between text-neutral-800 font-semibold mb-1">
           <span>Decision Support</span>
-          <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono">ONLINE</span>
+          <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded font-mono">ONLINE</span>
         </div>
-        <p className="text-slate-400 text-[10px] leading-tight">
+        <p className="text-neutral-500 text-[10px] leading-tight">
           Industrial Safety Intelligence
         </p>
-        <p className="text-slate-500 text-[10px] mt-1 italic">
+        <p className="text-neutral-400 text-[10px] mt-1 italic">
           NLP Weak-Signal Engine
         </p>
       </div>

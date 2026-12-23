@@ -135,7 +135,7 @@ export const EscalationChainPage: React.FC = () => {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition"
+          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Escalation Chain</span>
@@ -143,10 +143,10 @@ export const EscalationChainPage: React.FC = () => {
       </div>
 
       {/* Transparent Disclaimer Box */}
-      <div className="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-4 text-xs text-blue-900 flex items-start space-x-3">
-        <ShieldAlert className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+      <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 text-xs text-neutral-900 flex items-start space-x-3">
+        <ShieldAlert className="w-4 h-4 text-neutral-900 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
-          <span className="font-semibold text-blue-950">Decision-Support Notice: </span>
+          <span className="font-semibold text-neutral-950">Decision-Support Notice: </span>
           Escalation chains visually connect repeated observations (such as recurring oil leaks or recurring egress blockages) in chronological order. They represent a <span className="font-semibold underline">recurring observation pattern requiring human review</span>, not an autonomous prediction of an accident.
         </div>
       </div>
@@ -177,12 +177,12 @@ export const EscalationChainPage: React.FC = () => {
                     onClick={() => setSelectedChainId(chain.id)}
                     className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-white border-blue-500 shadow-md ring-2 ring-blue-500/10'
+                        ? 'bg-white border-neutral-900 shadow-md ring-2 ring-neutral-900/5'
                         : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                      <span className="font-mono text-xs font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded">
                         {chain.id}
                       </span>
                       <StatusBadge status={chain.review_status} size="sm" />
@@ -216,7 +216,7 @@ export const EscalationChainPage: React.FC = () => {
               <div className="border-b border-slate-100 pb-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                   <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-slate-900 text-white">
+                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-neutral-100 text-neutral-900 border border-neutral-200">
                       {selectedChain.id}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
@@ -231,7 +231,7 @@ export const EscalationChainPage: React.FC = () => {
                       value={selectedChain.review_status}
                       disabled={updatingChainId === selectedChain.id}
                       onChange={(e) => handleStatusChange(selectedChain.id, e.target.value as ChainReviewStatus)}
-                      className="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 focus:ring-2 focus:ring-neutral-400 outline-none"
                     >
                       {CHAIN_STATUSES.map((st) => (
                         <option key={st} value={st}>{st}</option>
@@ -258,7 +258,7 @@ export const EscalationChainPage: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Reports</span>
-                    <span className="font-semibold text-blue-600">{selectedChain.linked_reports_count} Observations</span>
+                    <span className="font-semibold text-neutral-900">{selectedChain.linked_reports_count} Observations</span>
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Time Span</span>
@@ -270,7 +270,7 @@ export const EscalationChainPage: React.FC = () => {
               {/* TIMELINE OF LINKED OBSERVATIONS */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center">
-                  <Clock className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
+                  <Clock className="w-3.5 h-3.5 mr-1.5 text-neutral-900" />
                   Chronological Observation Timeline
                 </h4>
 
@@ -278,12 +278,12 @@ export const EscalationChainPage: React.FC = () => {
                   {selectedChain.reports.map((rep, idx) => (
                     <div key={rep.id} className="relative group">
                       {/* Timeline Dot */}
-                      <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-white border-4 border-blue-600 ring-2 ring-white"></div>
+                      <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-white border-4 border-neutral-900 ring-2 ring-white"></div>
 
-                      <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:border-blue-300 transition shadow-2xs">
+                      <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:border-neutral-400 transition shadow-2xs">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                           <div className="flex items-center space-x-2">
-                            <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                            <span className="font-mono text-xs font-bold text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">
                               #{idx + 1} • {rep.id}
                             </span>
                             <PriorityBadge priority={rep.priority} size="sm" />
@@ -314,7 +314,7 @@ export const EscalationChainPage: React.FC = () => {
                           </span>
                           <button
                             onClick={() => setInspectReportId(rep.id)}
-                            className="font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+                            className="font-semibold text-neutral-900 hover:text-neutral-950 flex items-center space-x-1"
                           >
                             <span>Inspect Report</span>
                             <ExternalLink className="w-3 h-3" />
@@ -371,7 +371,7 @@ export const EscalationChainPage: React.FC = () => {
 
       {/* Create New Chain Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
             <h3 className="text-base font-bold text-slate-900">
               Create New Safety Escalation Chain
@@ -390,7 +390,7 @@ export const EscalationChainPage: React.FC = () => {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Recurring Hydraulic Leakage Pattern — Pump M-03"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 />
               </div>
@@ -405,7 +405,7 @@ export const EscalationChainPage: React.FC = () => {
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
                     placeholder="e.g. Compressor Hall"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                     required
                   />
                 </div>
@@ -418,7 +418,7 @@ export const EscalationChainPage: React.FC = () => {
                     value={newEquipment}
                     onChange={(e) => setNewEquipment(e.target.value)}
                     placeholder="e.g. Pump M-03"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                   />
                 </div>
               </div>
@@ -432,7 +432,7 @@ export const EscalationChainPage: React.FC = () => {
                   value={newReviewer}
                   onChange={(e) => setNewReviewer(e.target.value)}
                   placeholder="e.g. Ms. Jaya Mishra"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                 />
               </div>
 
@@ -445,7 +445,7 @@ export const EscalationChainPage: React.FC = () => {
                   value={newReportIds}
                   onChange={(e) => setNewReportIds(e.target.value)}
                   placeholder="e.g. RPT-001, RPT-002, RPT-003"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                 />
               </div>
 
@@ -458,7 +458,7 @@ export const EscalationChainPage: React.FC = () => {
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="Summarize root cause hypotheses, physical conditions, and mitigation intent..."
                   rows={2}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                 />
               </div>
 
@@ -473,7 +473,7 @@ export const EscalationChainPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs"
                 >
                   {creating ? 'Creating...' : 'Create Chain'}
                 </button>

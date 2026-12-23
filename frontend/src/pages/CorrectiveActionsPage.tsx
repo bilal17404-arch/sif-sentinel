@@ -142,7 +142,7 @@ export const CorrectiveActionsPage: React.FC = () => {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition"
+          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Corrective Action</span>
@@ -170,10 +170,10 @@ export const CorrectiveActionsPage: React.FC = () => {
           <div className="text-2xl font-bold text-rose-600 mt-1">{totalOverdue}</div>
           <span className="text-[11px] text-rose-600/80 font-medium">Exceeded target SLA</span>
         </div>
-        <div className="bg-white border border-blue-200 rounded-xl p-4 text-left shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">In Progress</span>
-          <div className="text-2xl font-bold text-blue-600 mt-1">{totalInProgress}</div>
-          <span className="text-[11px] text-blue-600/80 font-medium">Engineering active</span>
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 text-left shadow-2xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-900">In Progress</span>
+          <div className="text-2xl font-bold text-neutral-900 mt-1">{totalInProgress}</div>
+          <span className="text-[11px] text-neutral-900/80 font-medium">Engineering active</span>
         </div>
         <div className="bg-white border border-emerald-200 rounded-xl p-4 text-left shadow-2xs">
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Completed & Verified</span>
@@ -246,7 +246,7 @@ export const CorrectiveActionsPage: React.FC = () => {
               setAssignedFilter('');
               setOverdueOnly(false);
             }}
-            className="text-blue-600 hover:text-blue-800 font-semibold flex items-center space-x-1"
+            className="text-neutral-900 hover:text-neutral-950 font-semibold flex items-center space-x-1"
           >
             <X className="w-3.5 h-3.5" />
             <span>Reset Filters</span>
@@ -279,7 +279,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                     {act.report_id && (
                       <button
                         onClick={() => setViewReportId(act.report_id!)}
-                        className="text-[11px] font-mono text-blue-600 hover:underline flex items-center space-x-1"
+                        className="text-[11px] font-mono text-neutral-900 hover:underline flex items-center space-x-1"
                       >
                         <span>Linked to {act.report_id}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -348,7 +348,7 @@ export const CorrectiveActionsPage: React.FC = () => {
 
       {/* Modal: Sign-off Completion */}
       {completingAction && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-200">
             <h3 className="text-sm font-bold text-slate-900">
               Sign Off Action Completion — {completingAction.id}
@@ -367,7 +367,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                   onChange={(e) => setCompletionNotes(e.target.value)}
                   placeholder="e.g. Flange rebuilt, mechanical seal kit installed, hydro-tested without leaks on Oct 28..."
                   rows={3}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 />
               </div>
@@ -395,7 +395,7 @@ export const CorrectiveActionsPage: React.FC = () => {
 
       {/* Modal: New Action Form */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
             <h3 className="text-base font-bold text-slate-900">
               Create New Corrective Action
@@ -414,7 +414,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                   onChange={(e) => setDesc(e.target.value)}
                   placeholder="e.g. Replace defective mechanical seal and install stainless steel containment pan..."
                   rows={3}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 />
               </div>
@@ -429,7 +429,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                     value={assignedTo}
                     onChange={(e) => setAssignedTo(e.target.value)}
                     placeholder="e.g. Mechanical Reliability Team"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                     required
                   />
                 </div>
@@ -442,7 +442,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                     required
                   />
                 </div>
@@ -456,7 +456,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as Priority)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none font-medium"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none font-medium"
                   >
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
@@ -474,7 +474,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                     value={reportId}
                     onChange={(e) => setReportId(e.target.value)}
                     placeholder="e.g. RPT-001"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
                   />
                 </div>
               </div>
@@ -490,7 +490,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs"
                 >
                   {creating ? 'Saving...' : 'Assign Action'}
                 </button>

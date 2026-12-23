@@ -70,7 +70,7 @@ export const HazardIntelligencePage: React.FC = () => {
           <select
             value={daysWindow}
             onChange={(e) => setDaysWindow(Number(e.target.value))}
-            className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none shadow-2xs"
+            className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-neutral-400 outline-none shadow-2xs"
           >
             <option value={30}>Past 30 Days</option>
             <option value={60}>Past 60 Days</option>
@@ -81,19 +81,19 @@ export const HazardIntelligencePage: React.FC = () => {
       </div>
 
       {/* Scientific Framework Banner */}
-      <div className="bg-slate-900 text-white p-5 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white border border-neutral-200 text-neutral-900 p-5 rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start space-x-3.5">
-          <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-700 shrink-0 mt-0.5">
             <BrainCircuit className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center space-x-2">
+            <h3 className="text-sm font-bold text-neutral-900 flex items-center space-x-2">
               <span>Heinrich / Bird Safety Pyramid Weak-Signal Correlation</span>
-              <span className="text-[10px] px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded border border-blue-400/30 font-medium">
+              <span className="text-[10px] px-2 py-0.5 bg-neutral-100 text-neutral-700 rounded border border-neutral-200 font-medium">
                 Decision Support
               </span>
             </h3>
-            <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+            <p className="text-xs text-neutral-500 mt-1 max-w-2xl leading-relaxed">
               Industrial safety literature shows that major severe events are typically preceded by numerous unaddressed unsafe conditions and near-misses. SIF Sentinel extracts and clusters these weak signals before chronic degradation deepens.
             </p>
           </div>
@@ -101,7 +101,7 @@ export const HazardIntelligencePage: React.FC = () => {
 
         <button
           onClick={() => navigate('/chains')}
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shrink-0 transition"
+          className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-semibold shrink-0 transition"
         >
           View Escalation Chains →
         </button>
@@ -129,7 +129,7 @@ export const HazardIntelligencePage: React.FC = () => {
                 <div
                   key={hz.name}
                   onClick={() => navigate(`/incidents?hazard=${encodeURIComponent(hz.name)}`)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 cursor-pointer transition"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-neutral-100 border border-slate-200/80 cursor-pointer transition"
                 >
                   <div className="flex items-center space-x-2 text-xs font-medium text-slate-800 truncate">
                     <span className="font-mono text-[10px] text-slate-400 w-4">#{i + 1}</span>
@@ -145,7 +145,7 @@ export const HazardIntelligencePage: React.FC = () => {
 
           <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
             <span>Traceable to database records</span>
-            <span className="text-blue-600 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
+            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
               Drill Down →
             </span>
           </div>
@@ -155,7 +155,7 @@ export const HazardIntelligencePage: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-900 flex items-center justify-center">
                 <Wrench className="w-4 h-4" />
               </div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
@@ -171,13 +171,13 @@ export const HazardIntelligencePage: React.FC = () => {
                 <div
                   key={eq.name}
                   onClick={() => navigate(`/incidents?search=${encodeURIComponent(eq.name)}`)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 cursor-pointer transition"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-neutral-100 border border-slate-200/80 cursor-pointer transition"
                 >
                   <div className="flex items-center space-x-2 text-xs font-medium text-slate-800 truncate">
                     <span className="font-mono text-[10px] text-slate-400 w-4">#{i + 1}</span>
                     <span className="font-mono font-semibold text-slate-900 truncate">{eq.name}</span>
                   </div>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-800">
                     {eq.count} logs
                   </span>
                 </div>
@@ -187,7 +187,7 @@ export const HazardIntelligencePage: React.FC = () => {
 
           <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
             <span>Target for preventive overhaul</span>
-            <span className="text-blue-600 font-semibold cursor-pointer" onClick={() => navigate('/chains')}>
+            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/chains')}>
               Inspect Chains →
             </span>
           </div>
@@ -229,7 +229,7 @@ export const HazardIntelligencePage: React.FC = () => {
 
           <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
             <span>Spatial density metrics</span>
-            <span className="text-blue-600 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
+            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
               Filter Area →
             </span>
           </div>

@@ -28,7 +28,7 @@ import {
   Legend
 } from 'recharts';
 
-const COLORS = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'];
+const COLORS = ['#171717', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'];
 
 export const AnalyticsTrendsPage: React.FC = () => {
   const [data, setData] = useState<any>(null);
@@ -130,7 +130,7 @@ export const AnalyticsTrendsPage: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pending Actions</span>
-          <div className="text-2xl font-bold text-blue-600 mt-1">{data?.action_metrics?.pending ?? 0}</div>
+          <div className="text-2xl font-bold text-neutral-900 mt-1">{data?.action_metrics?.pending ?? 0}</div>
           <span className="text-[11px] text-slate-500">Queued for completion</span>
         </div>
       </div>
@@ -159,10 +159,10 @@ export const AnalyticsTrendsPage: React.FC = () => {
                     <XAxis dataKey="week" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                     <YAxis tick={{ fontSize: 11, fill: '#64748b' }} allowDecimals={false} tickLine={false} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                      contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '12px' }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
-                    <Line type="monotone" dataKey="total" name="Total Reports" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="total" name="Total Reports" stroke="#171717" strokeWidth={2.5} dot={{ r: 4 }} activeDot={{ r: 6 }} />
                     <Line type="monotone" dataKey="high_priority" name="High / Critical" stroke="#ef4444" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -190,8 +190,8 @@ export const AnalyticsTrendsPage: React.FC = () => {
                       <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
                       <XAxis type="number" tick={{ fontSize: 10, fill: '#64748b' }} allowDecimals={false} />
                       <YAxis type="category" dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} width={120} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
-                      <Bar dataKey="count" fill="#3b82f6" radius={[0, 4, 4, 0]} name="Reports">
+                      <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '11px' }} />
+                      <Bar dataKey="count" fill="#404040" radius={[0, 4, 4, 0]} name="Reports">
                         {data.top_hazards.map((_: any, idx: number) => (
                           <Cell key={`bar-${idx}`} fill={COLORS[idx % COLORS.length]} />
                         ))}
@@ -227,7 +227,7 @@ export const AnalyticsTrendsPage: React.FC = () => {
                           <Cell key={`stat-${idx}`} fill={COLORS[idx % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                      <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '11px' }} />
                       <Legend wrapperStyle={{ fontSize: '11px' }} />
                     </PieChart>
                   </ResponsiveContainer>

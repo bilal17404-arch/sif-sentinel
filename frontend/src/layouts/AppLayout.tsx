@@ -5,7 +5,7 @@ import { TopNavigation } from '../components/TopNavigation';
 
 export const AppLayout: React.FC = () => {
   return (
-    <div className="flex h-screen bg-slate-50 text-slate-800 overflow-hidden font-sans">
+    <div className="flex h-screen bg-neutral-50 text-neutral-800 overflow-hidden font-sans">
       {/* Sidebar */}
       <Sidebar />
 

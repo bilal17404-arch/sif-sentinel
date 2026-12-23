@@ -54,9 +54,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       case 'blue':
       default:
         return {
-          iconBg: 'bg-blue-50 text-blue-600 border-blue-100',
-          border: 'hover:border-blue-300',
-          badge: 'bg-blue-100 text-blue-700'
+          iconBg: 'bg-neutral-100 text-neutral-700 border-neutral-200',
+          border: 'hover:border-neutral-400',
+          badge: 'bg-neutral-100 text-neutral-800'
         };
     }
   };

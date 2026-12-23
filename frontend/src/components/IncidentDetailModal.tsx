@@ -119,26 +119,26 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-40 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-40 overflow-y-auto bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full border border-slate-200 overflow-hidden">
           {/* Header */}
-          <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+          <div className="bg-white border-b border-neutral-200 text-neutral-900 px-6 py-4 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <span className="font-mono text-sm px-2.5 py-1 rounded bg-blue-600/30 text-blue-300 border border-blue-500/30 font-bold">
+              <span className="font-mono text-sm px-2.5 py-1 rounded bg-neutral-100 text-neutral-800 border border-neutral-200 font-bold">
                 {reportId}
               </span>
               <div>
-                <h2 className="text-base font-semibold leading-tight truncate max-w-md">
+                <h2 className="text-base font-semibold leading-tight truncate max-w-md text-neutral-900">
                   {report?.title || 'Safety Report Details'}
                 </h2>
                 {report?.is_synthetic && (
-                  <span className="text-[11px] text-amber-300 font-medium">Demonstration Baseline Record</span>
+                  <span className="text-[11px] text-amber-700 font-medium">Demonstration Baseline Record</span>
                 )}
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -154,7 +154,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   onClick={() => setActiveTab('overview')}
                   className={`pb-3 flex items-center space-x-1.5 border-b-2 transition ${
                     activeTab === 'overview'
-                      ? 'border-blue-600 text-blue-600'
+                      ? 'border-neutral-900 text-neutral-900'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -165,7 +165,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   onClick={() => setActiveTab('matches')}
                   className={`pb-3 flex items-center space-x-1.5 border-b-2 transition ${
                     activeTab === 'matches'
-                      ? 'border-blue-600 text-blue-600'
+                      ? 'border-neutral-900 text-neutral-900'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -176,7 +176,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   onClick={() => setActiveTab('actions')}
                   className={`pb-3 flex items-center space-x-1.5 border-b-2 transition ${
                     activeTab === 'actions'
-                      ? 'border-blue-600 text-blue-600'
+                      ? 'border-neutral-900 text-neutral-900'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -193,7 +193,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                     <div>
                       <span className="text-[10px] font-semibold uppercase text-slate-400 tracking-wider">Classification</span>
                       <div className="text-xs font-semibold text-slate-800 mt-0.5">{report.report_category}</div>
-                      <div className="text-[11px] text-blue-600 font-medium">{report.hazard_category}</div>
+                      <div className="text-[11px] text-neutral-900 font-medium">{report.hazard_category}</div>
                     </div>
                     <div>
                       <span className="text-[10px] font-semibold uppercase text-slate-400 tracking-wider">Location / Equipment</span>
@@ -251,14 +251,14 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   </div>
 
                   {/* Status & Priority Management Bar */}
-                  <div className="border border-slate-200 rounded-xl p-4 bg-blue-50/40 flex flex-wrap items-center justify-between gap-4">
+                  <div className="border border-slate-200 rounded-xl p-4 bg-neutral-50/80 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center space-x-4">
                       <div>
                         <label className="text-[10px] font-bold uppercase text-slate-500 block mb-1">Priority</label>
                         <select
                           value={currentPriority}
                           onChange={(e) => setCurrentPriority(e.target.value as Priority)}
-                          className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-blue-500 outline-none"
+                          className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-neutral-400 outline-none"
                         >
                           <option value="Low">Low</option>
                           <option value="Medium">Medium</option>
@@ -272,7 +272,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                         <select
                           value={currentStatus}
                           onChange={(e) => setCurrentStatus(e.target.value as IncidentStatus)}
-                          className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-blue-500 outline-none"
+                          className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-neutral-400 outline-none"
                         >
                           <option value="Open">Open</option>
                           <option value="Under Review">Under Review</option>
@@ -286,7 +286,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                     <button
                       onClick={handleUpdateStatusAndPriority}
                       disabled={updatingStatus}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition"
+                      className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold rounded-lg shadow-xs transition"
                     >
                       {updatingStatus ? 'Updating...' : 'Save Status Update'}
                     </button>
@@ -311,14 +311,14 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                       {matches.map((m) => (
                         <div
                           key={m.id}
-                          className="border border-slate-200 rounded-xl p-4 bg-white hover:border-blue-300 transition shadow-2xs"
+                          className="border border-slate-200 rounded-xl p-4 bg-white hover:border-neutral-400 transition shadow-2xs"
                         >
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center space-x-2">
                               <span className="font-mono text-xs font-bold text-slate-800">
                                 {m.matched_report_id}
                               </span>
-                              <span className="text-xs px-2 py-0.5 rounded-full font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="text-xs px-2 py-0.5 rounded-full font-semibold bg-neutral-100 text-neutral-800 border border-neutral-200">
                                 {(m.similarity_score * 100).toFixed(0)}% Similarity
                               </span>
                               <span className="text-[11px] capitalize px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
@@ -327,7 +327,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                             </div>
                             <button
                               onClick={() => setSelectedMatch(m)}
-                              className="text-xs font-semibold text-blue-600 hover:text-blue-800"
+                              className="text-xs font-semibold text-neutral-900 hover:text-neutral-950"
                             >
                               Inspect Evidence & Decide →
                             </button>
@@ -363,7 +363,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                     </span>
                     <button
                       onClick={() => setShowActionForm(!showActionForm)}
-                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold flex items-center space-x-1"
+                      className="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-semibold flex items-center space-x-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Assign Corrective Action</span>
@@ -371,8 +371,8 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                   </div>
 
                   {showActionForm && (
-                    <form onSubmit={handleCreateAction} className="border border-blue-200 bg-blue-50/40 rounded-xl p-4 space-y-3">
-                      <h4 className="text-xs font-bold text-blue-900">New Corrective Action</h4>
+                    <form onSubmit={handleCreateAction} className="border border-neutral-200 bg-neutral-50/80 rounded-xl p-4 space-y-3">
+                      <h4 className="text-xs font-bold text-neutral-900">New Corrective Action</h4>
                       <div>
                         <label className="text-[11px] font-medium text-slate-600 block mb-1">Action Description</label>
                         <textarea
@@ -380,7 +380,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                           onChange={(e) => setActionDesc(e.target.value)}
                           placeholder="Specific mitigation step, equipment repair, or training..."
                           rows={2}
-                          className="w-full text-xs p-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                          className="w-full text-xs p-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                           required
                         />
                       </div>
@@ -431,7 +431,7 @@ export const IncidentDetailModal: React.FC<IncidentDetailModalProps> = ({
                         <button
                           type="submit"
                           disabled={submittingAction}
-                          className="px-4 py-1.5 text-xs font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                          className="px-4 py-1.5 text-xs font-semibold bg-neutral-900 text-white rounded-lg hover:bg-neutral-800"
                         >
                           {submittingAction ? 'Creating...' : 'Save Action'}
                         </button>

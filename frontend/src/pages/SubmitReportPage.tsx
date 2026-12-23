@@ -186,7 +186,7 @@ export const SubmitReportPage: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200 text-neutral-800 flex items-center justify-center">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
@@ -213,14 +213,14 @@ export const SubmitReportPage: React.FC = () => {
                 {submissionResult.matches.map((m) => (
                   <div
                     key={m.id}
-                    className="border border-slate-200 rounded-xl p-4 bg-slate-50/50 hover:bg-white hover:border-blue-300 transition space-y-2 shadow-2xs"
+                    className="border border-slate-200 rounded-xl p-4 bg-slate-50/50 hover:bg-white hover:border-neutral-400 transition space-y-2 shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <span className="font-mono text-xs font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
                           {m.matched_report_id}
                         </span>
-                        <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-neutral-100 text-neutral-800">
                           {(m.similarity_score * 100).toFixed(0)}% Similarity
                         </span>
                         <span className="text-[11px] text-slate-500">
@@ -229,7 +229,7 @@ export const SubmitReportPage: React.FC = () => {
                       </div>
                       <button
                         onClick={() => setSelectedMatch(m)}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+                        className="text-xs font-semibold text-neutral-900 hover:text-neutral-950 flex items-center space-x-1"
                       >
                         <span>Examine Evidence & Decide</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -271,7 +271,7 @@ export const SubmitReportPage: React.FC = () => {
           {/* Section 1: Classification & Core Identifiers */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center">
-              <Tag className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
+              <Tag className="w-3.5 h-3.5 mr-1.5 text-neutral-900" />
               Incident Classification
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -282,7 +282,7 @@ export const SubmitReportPage: React.FC = () => {
                 <select
                   value={reportCategory}
                   onChange={(e) => setReportCategory(e.target.value as ReportCategory)}
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 >
                   {REPORT_CATEGORIES.map((cat) => (
@@ -298,7 +298,7 @@ export const SubmitReportPage: React.FC = () => {
                 <select
                   value={hazardCategory}
                   onChange={(e) => setHazardCategory(e.target.value)}
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 >
                   {HAZARD_CATEGORIES.map((hz) => (
@@ -319,7 +319,7 @@ export const SubmitReportPage: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Hydraulic oil leak discovered around Pump M-03 casing seal"
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
               required
             />
           </div>
@@ -327,7 +327,7 @@ export const SubmitReportPage: React.FC = () => {
           {/* Section 3: Spatial & Equipment Context */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center">
-              <MapPin className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
+              <MapPin className="w-3.5 h-3.5 mr-1.5 text-neutral-900" />
               Location & Equipment Context
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -340,7 +340,7 @@ export const SubmitReportPage: React.FC = () => {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Building A - Compressor Hall"
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 />
               </div>
@@ -354,7 +354,7 @@ export const SubmitReportPage: React.FC = () => {
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                   placeholder="e.g. North Pump Bay 2"
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                   required
                 />
               </div>
@@ -368,7 +368,7 @@ export const SubmitReportPage: React.FC = () => {
                   value={equipment}
                   onChange={(e) => setEquipment(e.target.value)}
                   placeholder="e.g. Pump M-03 (or N/A)"
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                 />
               </div>
             </div>
@@ -387,7 +387,7 @@ export const SubmitReportPage: React.FC = () => {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Provide exact details: e.g. During shift inspection at 09:30, observed oil dripping from the flange seal of Pump M-03 onto the walkway. Floor is slick and poses immediate slip risk..."
               rows={4}
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none leading-relaxed"
+              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none leading-relaxed"
               required
             />
           </div>
@@ -402,7 +402,7 @@ export const SubmitReportPage: React.FC = () => {
                 type="datetime-local"
                 value={observedAt}
                 onChange={(e) => setObservedAt(e.target.value)}
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
                 required
               />
             </div>
@@ -414,7 +414,7 @@ export const SubmitReportPage: React.FC = () => {
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as Priority)}
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-medium focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
               >
                 <option value="Low">Low</option>
                 <option value="Medium">Medium</option>
@@ -426,12 +426,12 @@ export const SubmitReportPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold text-slate-700">Reporter Name</label>
-                <label className="text-[11px] text-blue-600 font-medium flex items-center cursor-pointer">
+                <label className="text-[11px] text-neutral-900 font-medium flex items-center cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isAnonymous}
                     onChange={(e) => setIsAnonymous(e.target.checked)}
-                    className="mr-1 rounded text-blue-600 focus:ring-blue-500"
+                    className="mr-1 rounded text-neutral-900 focus:ring-neutral-400"
                   />
                   Anonymous
                 </label>
@@ -460,7 +460,7 @@ export const SubmitReportPage: React.FC = () => {
                 onChange={(e) => setImmediateAction(e.target.value)}
                 placeholder="e.g. Placed caution wet floor cone, wiped oil puddle, closed auxiliary valve..."
                 rows={2}
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
               />
             </div>
 
@@ -473,7 +473,7 @@ export const SubmitReportPage: React.FC = () => {
                 onChange={(e) => setCorrectiveActionSuggestion(e.target.value)}
                 placeholder="e.g. Schedule mechanical seal rebuild on Pump M-03 before next run cycle..."
                 rows={2}
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-2.5 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-2.5 focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
               />
             </div>
           </div>
@@ -494,7 +494,7 @@ export const SubmitReportPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
+                className="px-6 py-2 text-xs font-semibold rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white shadow-md shadow-neutral-900/10 transition disabled:opacity-50"
               >
                 {submitting ? 'Analyzing & Saving...' : 'Save & Run AI Match Analysis'}
               </button>

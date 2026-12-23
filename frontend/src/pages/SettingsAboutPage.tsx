@@ -85,7 +85,7 @@ export const SettingsAboutPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-semibold text-slate-700">
-                TF-IDF Cosine Similarity Threshold: <span className="text-blue-600 font-bold">{threshold}</span>
+                TF-IDF Cosine Similarity Threshold: <span className="text-neutral-900 font-bold">{threshold}</span>
               </label>
               <span className="text-[11px] text-slate-400">Default: 0.35</span>
             </div>
@@ -96,7 +96,7 @@ export const SettingsAboutPage: React.FC = () => {
               step="0.05"
               value={threshold}
               onChange={(e) => setThreshold(e.target.value)}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-neutral-900"
             />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1">
               <span>0.10 (High Recall / More Matches)</span>
@@ -112,7 +112,7 @@ export const SettingsAboutPage: React.FC = () => {
             <button
               type="submit"
               disabled={savingThreshold}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition"
+              className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-semibold shadow-xs transition"
             >
               {savingThreshold ? 'Saving...' : 'Update Threshold Setting'}
             </button>
@@ -173,7 +173,7 @@ export const SettingsAboutPage: React.FC = () => {
           {auditLogs.map((log) => (
             <div key={log.id} className="py-2.5 flex items-start justify-between">
               <div>
-                <span className="font-mono text-[11px] text-blue-600 font-semibold mr-2">
+                <span className="font-mono text-[11px] text-neutral-900 font-semibold mr-2">
                   [{log.entity_type.toUpperCase()}:{log.entity_id}]
                 </span>
                 <span className="text-slate-700">{log.details}</span>

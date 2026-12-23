@@ -179,7 +179,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Search title, equipment (e.g. Pump M-03), location, report ID..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
             />
           </div>
 
@@ -191,7 +191,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setReportCategory(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
             >
               <option value="">All Categories</option>
               {REPORT_CATEGORIES.map((c) => (
@@ -208,7 +208,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setPriority(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
             >
               <option value="">All Priorities</option>
               <option value="Critical">Critical</option>
@@ -226,7 +226,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setStatus(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
             >
               <option value="">All Statuses</option>
               <option value="Open">Open</option>
@@ -281,7 +281,7 @@ export const IncidentHistoryPage: React.FC = () => {
           {hasActiveFilters && (
             <button
               onClick={handleClearFilters}
-              className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center space-x-1"
+              className="text-xs text-neutral-900 hover:text-neutral-950 font-semibold flex items-center space-x-1"
             >
               <X className="w-3.5 h-3.5" />
               <span>Clear Filters</span>
@@ -302,7 +302,7 @@ export const IncidentHistoryPage: React.FC = () => {
               hasActiveFilters ? (
                 <button
                   onClick={handleClearFilters}
-                  className="px-4 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+                  className="px-4 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold"
                 >
                   Clear All Filters
                 </button>
@@ -354,7 +354,7 @@ export const IncidentHistoryPage: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <span className="text-slate-800 block">{r.report_category}</span>
-                      <span className="text-[11px] text-blue-600 block">{r.hazard_category}</span>
+                      <span className="text-[11px] text-neutral-900 block">{r.hazard_category}</span>
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <PriorityBadge priority={r.priority} size="sm" />
@@ -369,7 +369,7 @@ export const IncidentHistoryPage: React.FC = () => {
                       <div className="flex items-center justify-end space-x-2">
                         <button
                           onClick={() => setSelectedReportId(r.id)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition flex items-center space-x-1"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-neutral-100 text-neutral-800 hover:bg-neutral-100 transition flex items-center space-x-1"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Details</span>
@@ -433,7 +433,7 @@ export const IncidentHistoryPage: React.FC = () => {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4 border border-slate-200">
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
               <AlertCircle className="w-6 h-6" />

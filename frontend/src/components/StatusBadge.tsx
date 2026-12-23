@@ -15,7 +15,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
       case 'Under Review':
       case 'Under Investigation':
       case 'In Progress':
-        return 'bg-blue-50 text-blue-700 border-blue-200';
+        return 'bg-neutral-100 text-neutral-800 border-neutral-300';
       case 'Action Assigned':
       case 'Mitigation In Progress':
         return 'bg-purple-50 text-purple-700 border-purple-200';

@@ -52,7 +52,7 @@ const PRIORITY_COLORS = {
   Low: '#64748b'
 };
 
-const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
+const PIE_COLORS = ['#404040', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -118,7 +118,7 @@ export const DashboardPage: React.FC = () => {
           </button>
           <button
             onClick={() => navigate('/submit')}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition"
           >
             <span>+ Submit Observation</span>
           </button>
@@ -206,7 +206,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <button
             onClick={() => navigate('/chains')}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+            className="text-xs font-semibold text-neutral-900 hover:text-neutral-950 flex items-center space-x-1"
           >
             <span>View All Escalation Chains</span>
             <ChevronRight className="w-4 h-4" />
@@ -283,18 +283,18 @@ export const DashboardPage: React.FC = () => {
                 <AreaChart data={charts.reports_over_time} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#404040" stopOpacity={0.4} />
+                      <stop offset="95%" stopColor="#404040" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                   <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} allowDecimals={false} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                    itemStyle={{ color: '#60a5fa' }}
+                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '12px' }}
+                    itemStyle={{ color: '#171717' }}
                   />
-                  <Area type="monotone" dataKey="count" stroke="#2563eb" strokeWidth={2.5} fillOpacity={1} fill="url(#colorCount)" name="Reports" />
+                  <Area type="monotone" dataKey="count" stroke="#171717" strokeWidth={2.5} fillOpacity={1} fill="url(#colorCount)" name="Reports" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -318,11 +318,11 @@ export const DashboardPage: React.FC = () => {
                   <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} allowDecimals={false} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '12px' }}
                   />
                   <Bar dataKey="value" radius={[6, 6, 0, 0]} name="Count">
                     {charts.priority_distribution.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={PRIORITY_COLORS[entry.name as keyof typeof PRIORITY_COLORS] || '#3b82f6'} />
+                      <Cell key={`cell-${index}`} fill={PRIORITY_COLORS[entry.name as keyof typeof PRIORITY_COLORS] || '#404040'} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -360,7 +360,7 @@ export const DashboardPage: React.FC = () => {
                       <Cell key={`cat-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '11px' }} />
                   <Legend wrapperStyle={{ fontSize: '11px' }} />
                 </PieChart>
               </ResponsiveContainer>
@@ -381,7 +381,7 @@ export const DashboardPage: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
                   <XAxis type="number" tick={{ fontSize: 10, fill: '#64748b' }} allowDecimals={false} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} width={75} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '11px' }} />
                   <Bar dataKey="value" fill="#10b981" radius={[0, 4, 4, 0]} name="Actions" />
                 </BarChart>
               </ResponsiveContainer>
@@ -402,8 +402,8 @@ export const DashboardPage: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
                   <XAxis type="number" tick={{ fontSize: 10, fill: '#64748b' }} allowDecimals={false} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} width={80} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
-                  <Bar dataKey="value" fill="#6366f1" radius={[0, 4, 4, 0]} name="Incidents" />
+                  <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e5', borderRadius: '8px', color: '#171717', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: '11px' }} />
+                  <Bar dataKey="value" fill="#525252" radius={[0, 4, 4, 0]} name="Incidents" />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -422,7 +422,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <button
             onClick={() => navigate('/incidents')}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+            className="text-xs font-semibold text-neutral-900 hover:text-neutral-950 flex items-center space-x-1"
           >
             <span>All Incidents & Filters</span>
             <ArrowRight className="w-4 h-4" />
@@ -451,7 +451,7 @@ export const DashboardPage: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-4 max-w-xs">
                     <span className="font-semibold text-slate-900 block truncate">{r.title}</span>
-                    <span className="text-[11px] text-blue-600 block">{r.hazard_category}</span>
+                    <span className="text-[11px] text-neutral-900 block">{r.hazard_category}</span>
                   </td>
                   <td className="py-3.5 px-4 text-slate-600 truncate max-w-[150px]">
                     {r.location}
@@ -478,7 +478,7 @@ export const DashboardPage: React.FC = () => {
                   <td className="py-3.5 px-4 text-right">
                     <button
                       onClick={() => setSelectedReportId(r.id)}
-                      className="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                      className="text-xs font-semibold text-neutral-900 hover:text-neutral-950 hover:underline"
                     >
                       View Details
                     </button>
