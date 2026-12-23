@@ -1,24 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
-import { EscalationChain, ChainReviewStatus, SafetyReport } from '../types';
+import { EscalationChain, ChainReviewStatus } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { PriorityBadge } from '../components/PriorityBadge';
 import { IncidentDetailModal } from '../components/IncidentDetailModal';
 import {
-  Link2,
   Clock,
   MapPin,
   Wrench,
-  User,
   Plus,
-  ChevronRight,
-  AlertTriangle,
   CheckCircle,
-  FileText,
   Calendar,
   ExternalLink,
-  ShieldAlert,
-  ArrowRight
+  ShieldAlert
 } from 'lucide-react';
 
 const CHAIN_STATUSES: ChainReviewStatus[] = [
@@ -122,49 +116,50 @@ export const EscalationChainPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-6 pb-12">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-bold tracking-tight text-forest">
             Safety Escalation Chains
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-sand-700 mt-1">
             Temporal progression analysis of related workplace observations. Highlights repeated hazard patterns over time.
           </p>
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition"
+          className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs fs-btn-primary shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Escalation Chain</span>
         </button>
       </div>
 
-      {/* Transparent Disclaimer Box */}
-      <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 text-xs text-neutral-900 flex items-start space-x-3">
-        <ShieldAlert className="w-4 h-4 text-neutral-900 shrink-0 mt-0.5" />
+      {/* Decision-Support Notice */}
+      <div className="bg-sand-50 border border-sand-300 border-l-[3px] border-l-electric-500 rounded-lg p-4 text-xs text-sand-700 flex items-start space-x-3 shadow-card">
+        <ShieldAlert className="w-4 h-4 text-electric-700 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
-          <span className="font-semibold text-neutral-950">Decision-Support Notice: </span>
-          Escalation chains visually connect repeated observations (such as recurring oil leaks or recurring egress blockages) in chronological order. They represent a <span className="font-semibold underline">recurring observation pattern requiring human review</span>, not an autonomous prediction of an accident.
+          <span className="font-bold text-forest">Decision-Support Notice: </span>
+          Escalation chains visually connect repeated observations (such as recurring oil leaks or recurring egress blockages) in chronological order. They represent a{' '}
+          <span className="font-semibold text-forest underline">recurring observation pattern requiring human review</span>, not an autonomous prediction of an accident.
         </div>
       </div>
 
-      {/* Main Grid: Left side Chains List, Right side Active Timeline */}
+      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: List of Chains (4 cols) */}
+        {/* Left Column: Chains List */}
         <div className="lg:col-span-4 space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest px-0.5">
             Active Hazard Patterns ({chains.length})
           </h3>
 
           {loading ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">
+            <div className="fs-card p-8 text-center text-xs text-sand-600">
               Loading escalation chains...
             </div>
           ) : chains.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">
+            <div className="fs-card p-8 text-center text-xs text-sand-600">
               No escalation chains found. Create one to link recurring reports.
             </div>
           ) : (
@@ -175,30 +170,36 @@ export const EscalationChainPage: React.FC = () => {
                   <div
                     key={chain.id}
                     onClick={() => setSelectedChainId(chain.id)}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
+                    className={`relative p-4 rounded-xl border text-left cursor-pointer transition-all duration-150 ${
                       isSelected
-                        ? 'bg-white border-neutral-900 shadow-md ring-2 ring-neutral-900/5'
-                        : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
+                        ? 'bg-sand-50 border-forest shadow-card-hover'
+                        : 'bg-sand-50/85 border-sand-300 hover:border-sand-400 hover:bg-sand-50 shadow-card'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-xs font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded">
+                    {isSelected && (
+                      <span
+                        className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r bg-electric-500"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-[11px] font-semibold text-forest bg-sand-100 border border-sand-300 px-2 py-0.5 rounded">
                         {chain.id}
                       </span>
                       <StatusBadge status={chain.review_status} size="sm" />
                     </div>
 
-                    <h4 className="text-xs font-bold text-slate-900 leading-snug">
+                    <h4 className="text-[13px] font-bold text-forest leading-snug">
                       {chain.title}
                     </h4>
 
-                    <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-                      <span className="flex items-center truncate">
-                        <Wrench className="w-3 h-3 mr-1 text-slate-400" />
+                    <div className="mt-3 flex items-center justify-between text-[11px] text-sand-600 pt-2.5 border-t border-sand-200">
+                      <span className="flex items-center truncate font-mono">
+                        <Wrench className="w-3 h-3 mr-1 text-forest-500" />
                         {chain.equipment}
                       </span>
-                      <span className="font-semibold text-slate-700">
-                        {chain.linked_reports_count} reports ({chain.days_span}d span)
+                      <span className="font-semibold text-forest whitespace-nowrap ml-2">
+                        {chain.linked_reports_count} reports ({chain.days_span}d)
                       </span>
                     </div>
                   </div>
@@ -208,30 +209,30 @@ export const EscalationChainPage: React.FC = () => {
           )}
         </div>
 
-        {/* Right Column: Detailed Timeline & Actions (8 cols) */}
-        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-6">
+        {/* Right Column: Detailed Timeline */}
+        <div className="lg:col-span-8 fs-card p-6 space-y-6">
           {selectedChain ? (
             <>
               {/* Chain Summary Header */}
-              <div className="border-b border-slate-100 pb-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-neutral-100 text-neutral-900 border border-neutral-200">
+              <div className="border-b border-sand-200 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-forest text-sand">
                       {selectedChain.id}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">
-                      Reviewer: <strong className="text-slate-800">{selectedChain.assigned_reviewer}</strong>
+                    <span className="text-xs text-sand-700 font-medium">
+                      Reviewer: <strong className="text-forest">{selectedChain.assigned_reviewer}</strong>
                     </span>
                   </div>
 
                   {/* Status Dropdown */}
                   <div className="flex items-center space-x-2">
-                    <span className="text-xs font-medium text-slate-500">Review Status:</span>
+                    <span className="text-xs font-medium text-sand-700">Review Status:</span>
                     <select
                       value={selectedChain.review_status}
                       disabled={updatingChainId === selectedChain.id}
                       onChange={(e) => handleStatusChange(selectedChain.id, e.target.value as ChainReviewStatus)}
-                      className="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 focus:ring-2 focus:ring-neutral-400 outline-none"
+                      className="text-xs font-semibold px-3 py-1.5 fs-input"
                     >
                       {CHAIN_STATUSES.map((st) => (
                         <option key={st} value={st}>{st}</option>
@@ -240,110 +241,136 @@ export const EscalationChainPage: React.FC = () => {
                   </div>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 leading-tight">
+                <h3 className="text-lg font-bold text-forest leading-tight">
                   {selectedChain.title}
                 </h3>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                <p className="text-xs text-sand-700 mt-1.5 leading-relaxed">
                   {selectedChain.notes || 'Chronological aggregation of recurring weak signals.'}
                 </p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-sand-200 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Equipment</span>
-                    <span className="font-mono font-semibold text-slate-800">{selectedChain.equipment}</span>
+                    <span className="text-[10px] uppercase font-semibold tracking-[0.08em] text-sand-600 block">
+                      Equipment
+                    </span>
+                    <span className="font-mono font-bold text-forest mt-0.5 block">
+                      {selectedChain.equipment}
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Location</span>
-                    <span className="font-semibold text-slate-800 truncate block">{selectedChain.location}</span>
+                    <span className="text-[10px] uppercase font-semibold tracking-[0.08em] text-sand-600 block">
+                      Location
+                    </span>
+                    <span className="font-semibold text-forest truncate block mt-0.5">
+                      {selectedChain.location}
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Reports</span>
-                    <span className="font-semibold text-neutral-900">{selectedChain.linked_reports_count} Observations</span>
+                    <span className="text-[10px] uppercase font-semibold tracking-[0.08em] text-sand-600 block">
+                      Total Reports
+                    </span>
+                    <span className="font-semibold text-forest mt-0.5 block">
+                      {selectedChain.linked_reports_count} Observations
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Time Span</span>
-                    <span className="font-semibold text-slate-800">{selectedChain.days_span} Days Total</span>
+                    <span className="text-[10px] uppercase font-semibold tracking-[0.08em] text-sand-600 block">
+                      Time Span
+                    </span>
+                    <span className="font-semibold text-forest mt-0.5 block">
+                      {selectedChain.days_span} Days Total
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* TIMELINE OF LINKED OBSERVATIONS */}
+              {/* Chronological Observation Timeline */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center">
-                  <Clock className="w-3.5 h-3.5 mr-1.5 text-neutral-900" />
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest mb-5 flex items-center">
+                  <Clock className="w-3.5 h-3.5 mr-2 text-forest" />
                   Chronological Observation Timeline
                 </h4>
 
-                <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
-                  {selectedChain.reports.map((rep, idx) => (
-                    <div key={rep.id} className="relative group">
-                      {/* Timeline Dot */}
-                      <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-white border-4 border-neutral-900 ring-2 ring-white"></div>
+                <div className="relative pl-7 space-y-5 before:absolute before:left-[9px] before:top-3 before:bottom-3 before:w-[2px] before:bg-sand-300">
+                  {selectedChain.reports.map((rep, idx) => {
+                    const isLatest = idx === selectedChain.reports.length - 1;
+                    return (
+                      <div key={rep.id} className="relative">
+                        {/* Timeline Node */}
+                        <div
+                          className={`absolute -left-7 top-2 w-4 h-4 rounded-full bg-sand-50 border-[3px] ring-4 ring-sand-50 ${
+                            isLatest ? 'border-electric-500' : 'border-forest'
+                          }`}
+                        />
 
-                      <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:border-neutral-400 transition shadow-2xs">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                          <div className="flex items-center space-x-2">
-                            <span className="font-mono text-xs font-bold text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">
-                              #{idx + 1} • {rep.id}
-                            </span>
-                            <PriorityBadge priority={rep.priority} size="sm" />
-                            <StatusBadge status={rep.status} size="sm" />
+                        <div className="border border-sand-300 rounded-lg p-4 bg-white/75 hover:bg-white hover:border-forest-300 transition shadow-card">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[11px] font-semibold text-forest bg-sand-100 px-2 py-0.5 rounded border border-sand-300">
+                                #{idx + 1} • {rep.id}
+                              </span>
+                              <PriorityBadge priority={rep.priority} size="sm" />
+                              <StatusBadge status={rep.status} size="sm" />
+                            </div>
+
+                            <div className="text-[11px] text-sand-600 flex items-center space-x-1">
+                              <Calendar className="w-3 h-3 text-forest-500" />
+                              <span>
+                                {new Date(rep.observed_at).toLocaleDateString(undefined, {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric'
+                                })}
+                              </span>
+                            </div>
                           </div>
 
-                          <div className="text-[11px] text-slate-500 flex items-center space-x-1">
-                            <Calendar className="w-3 h-3 text-slate-400" />
-                            <span>
-                              {new Date(rep.observed_at).toLocaleDateString(undefined, {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric'
-                              })}
+                          <h5 className="text-[13px] font-bold text-forest">{rep.title}</h5>
+                          <p className="text-xs text-sand-700 mt-1 line-clamp-2 leading-relaxed">
+                            {rep.description}
+                          </p>
+
+                          <div className="mt-3 pt-2.5 border-t border-sand-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="text-sand-600 flex items-center">
+                              <MapPin className="w-3 h-3 mr-1 text-forest-500" />
+                              {rep.area} • Reporter: {rep.reporter_name || 'Anonymous'}
                             </span>
+                            <button
+                              onClick={() => setInspectReportId(rep.id)}
+                              className="font-semibold text-forest hover:text-electric-700 inline-flex items-center space-x-1 transition"
+                            >
+                              <span>Inspect Report</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </button>
                           </div>
-                        </div>
-
-                        <h5 className="text-xs font-bold text-slate-900">{rep.title}</h5>
-                        <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">
-                          {rep.description}
-                        </p>
-
-                        <div className="mt-3 pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px]">
-                          <span className="text-slate-500 flex items-center">
-                            <MapPin className="w-3 h-3 mr-1 text-slate-400" />
-                            {rep.area} • Reporter: {rep.reporter_name || 'Anonymous'}
-                          </span>
-                          <button
-                            onClick={() => setInspectReportId(rep.id)}
-                            className="font-semibold text-neutral-900 hover:text-neutral-950 flex items-center space-x-1"
-                          >
-                            <span>Inspect Report</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </button>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Remediations linked to this chain */}
+              {/* Linked Remediations */}
               {selectedChain.actions && selectedChain.actions.length > 0 && (
-                <div className="pt-4 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center">
-                    <CheckCircle className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+                <div className="pt-5 border-t border-sand-200">
+                  <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest mb-3 flex items-center">
+                    <CheckCircle className="w-3.5 h-3.5 mr-2 text-forest-600" />
                     Corrective Actions Linked to this Pattern ({selectedChain.actions.length})
                   </h4>
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {selectedChain.actions.map((act) => (
-                      <div key={act.id} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
-                        <div className="space-y-0.5">
+                      <div
+                        key={act.id}
+                        className="p-3.5 bg-sand-100/70 border border-sand-300 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="space-y-1">
                           <div className="flex items-center space-x-2">
-                            <span className="font-mono font-bold text-slate-700">{act.id}</span>
+                            <span className="font-mono font-semibold text-forest">{act.id}</span>
                             <StatusBadge status={act.status} size="sm" />
                           </div>
-                          <p className="font-medium text-slate-800">{act.description}</p>
+                          <p className="font-medium text-forest">{act.description}</p>
                         </div>
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-sand-700 whitespace-nowrap">
                           Due: {new Date(act.due_date).toLocaleDateString()}
                         </span>
                       </div>
@@ -353,7 +380,7 @@ export const EscalationChainPage: React.FC = () => {
               )}
             </>
           ) : (
-            <div className="text-center py-12 text-xs text-slate-400">
+            <div className="text-center py-12 text-xs text-sand-600">
               Select an escalation chain from the left panel to inspect its timeline.
             </div>
           )}
@@ -371,46 +398,48 @@ export const EscalationChainPage: React.FC = () => {
 
       {/* Create New Chain Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900">
-              Create New Safety Escalation Chain
-            </h3>
-            <p className="text-xs text-slate-500">
-              Group recurring weak signals, similar equipment issues, or recurring location hazards into an audited chain.
-            </p>
+        <div className="fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="bg-sand-50 rounded-xl shadow-modal max-w-lg w-full border border-sand-300 overflow-hidden">
+            <div className="bg-forest text-sand px-6 py-4 border-b border-forest-700">
+              <h3 className="text-base font-bold text-sand">
+                Create New Safety Escalation Chain
+              </h3>
+              <p className="text-xs text-sand/70 mt-0.5">
+                Group recurring weak signals, equipment issues, or location hazards into an audited chain.
+              </p>
+            </div>
 
-            <form onSubmit={handleCreateChain} className="space-y-3.5">
+            <form onSubmit={handleCreateChain} className="p-6 space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  Pattern / Chain Title <span className="text-red-500">*</span>
+                <label className="text-xs font-semibold text-forest block mb-1.5">
+                  Pattern / Chain Title <span className="text-rust-600">*</span>
                 </label>
                 <input
                   type="text"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Recurring Hydraulic Leakage Pattern — Pump M-03"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 fs-input"
                   required
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Location <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
+                    Location <span className="text-rust-600">*</span>
                   </label>
                   <input
                     type="text"
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
                     placeholder="e.g. Compressor Hall"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                    className="w-full text-xs p-2.5 fs-input"
                     required
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
                     Equipment Tag
                   </label>
                   <input
@@ -418,13 +447,13 @@ export const EscalationChainPage: React.FC = () => {
                     value={newEquipment}
                     onChange={(e) => setNewEquipment(e.target.value)}
                     placeholder="e.g. Pump M-03"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                    className="w-full text-xs p-2.5 font-mono fs-input"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-forest block mb-1.5">
                   Assigned Safety Reviewer
                 </label>
                 <input
@@ -432,12 +461,12 @@ export const EscalationChainPage: React.FC = () => {
                   value={newReviewer}
                   onChange={(e) => setNewReviewer(e.target.value)}
                   placeholder="e.g. Ms. Jaya Mishra"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 fs-input"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-forest block mb-1.5">
                   Linked Report IDs (comma-separated)
                 </label>
                 <input
@@ -445,12 +474,12 @@ export const EscalationChainPage: React.FC = () => {
                   value={newReportIds}
                   onChange={(e) => setNewReportIds(e.target.value)}
                   placeholder="e.g. RPT-001, RPT-002, RPT-003"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 font-mono fs-input"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-forest block mb-1.5">
                   Investigation & Pattern Notes
                 </label>
                 <textarea
@@ -458,22 +487,22 @@ export const EscalationChainPage: React.FC = () => {
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="Summarize root cause hypotheses, physical conditions, and mitigation intent..."
                   rows={2}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 fs-input"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-sand-200">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  className="px-4 py-2 text-xs fs-btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs"
+                  className="px-5 py-2 text-xs fs-btn-primary"
                 >
                   {creating ? 'Creating...' : 'Create Chain'}
                 </button>

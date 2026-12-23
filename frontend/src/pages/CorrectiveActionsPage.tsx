@@ -5,8 +5,6 @@ import { StatusBadge } from '../components/StatusBadge';
 import { PriorityBadge } from '../components/PriorityBadge';
 import { IncidentDetailModal } from '../components/IncidentDetailModal';
 import {
-  CheckSquare,
-  Clock,
   AlertTriangle,
   User,
   Plus,
@@ -129,20 +127,20 @@ export const CorrectiveActionsPage: React.FC = () => {
   const totalInProgress = actions.filter((a) => a.status === 'In Progress').length;
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-bold tracking-tight text-forest">
             Corrective Action Management
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-sand-700 mt-1">
             Assign, schedule, and track industrial remediation tasks across teams and equipment.
           </p>
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition"
+          className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs fs-btn-primary shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Corrective Action</span>
@@ -150,48 +148,56 @@ export const CorrectiveActionsPage: React.FC = () => {
       </div>
 
       {/* Critical Principle Notice */}
-      <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900 flex items-start space-x-3">
-        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+      <div className="bg-ochre-50 border border-ochre-200 rounded-lg p-4 text-xs text-ochre-700 flex items-start space-x-3">
+        <AlertTriangle className="w-4 h-4 text-ochre-600 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
-          <span className="font-semibold text-amber-950">Safety Architecture Principle: </span>
-          An incident is <span className="underline font-semibold">not marked resolved</span> merely because a corrective action was assigned. The action must be physically completed, field-inspected, and formally verified before closing the parent safety observation.
+          <span className="font-bold text-forest">Safety Architecture Principle: </span>
+          An incident is <span className="underline font-semibold text-forest">not marked resolved</span> merely because a corrective action was assigned. The action must be physically completed, field-inspected, and formally verified before closing the parent safety observation.
         </div>
       </div>
 
-      {/* Action Stat Widgets */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 text-left shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Actions</span>
-          <div className="text-2xl font-bold text-slate-900 mt-1">{actions.length}</div>
-          <span className="text-[11px] text-slate-500">Across all departments</span>
+      {/* Stat Widgets */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="fs-card p-5">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-sand-700">
+            Total Actions
+          </span>
+          <div className="text-3xl font-bold text-forest mt-2 font-mono">{actions.length}</div>
+          <span className="text-[11.5px] text-sand-600 block mt-1">Across all departments</span>
         </div>
-        <div className="bg-white border border-rose-200 rounded-xl p-4 text-left shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Overdue Remediations</span>
-          <div className="text-2xl font-bold text-rose-600 mt-1">{totalOverdue}</div>
-          <span className="text-[11px] text-rose-600/80 font-medium">Exceeded target SLA</span>
+        <div className="bg-sand-50 border border-rust-200 rounded-xl p-5 shadow-card">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-rust-700">
+            Overdue Remediations
+          </span>
+          <div className="text-3xl font-bold text-rust-600 mt-2 font-mono">{totalOverdue}</div>
+          <span className="text-[11.5px] text-rust-600 font-medium block mt-1">Exceeded target SLA</span>
         </div>
-        <div className="bg-white border border-neutral-200 rounded-xl p-4 text-left shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-900">In Progress</span>
-          <div className="text-2xl font-bold text-neutral-900 mt-1">{totalInProgress}</div>
-          <span className="text-[11px] text-neutral-900/80 font-medium">Engineering active</span>
+        <div className="bg-sand-50 border border-electric-200 rounded-xl p-5 shadow-card">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-electric-700">
+            In Progress
+          </span>
+          <div className="text-3xl font-bold text-forest mt-2 font-mono">{totalInProgress}</div>
+          <span className="text-[11.5px] text-sand-600 font-medium block mt-1">Engineering active</span>
         </div>
-        <div className="bg-white border border-emerald-200 rounded-xl p-4 text-left shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Completed & Verified</span>
-          <div className="text-2xl font-bold text-emerald-600 mt-1">{totalCompleted}</div>
-          <span className="text-[11px] text-emerald-600/80 font-medium">Field confirmed</span>
+        <div className="bg-sand-50 border border-forest-200 rounded-xl p-5 shadow-card">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-forest-600">
+            Completed & Verified
+          </span>
+          <div className="text-3xl font-bold text-forest mt-2 font-mono">{totalCompleted}</div>
+          <span className="text-[11.5px] text-forest-600 font-medium block mt-1">Field confirmed</span>
         </div>
       </div>
 
-      {/* FILTERS */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+      {/* Filters */}
+      <div className="fs-card p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center space-x-1.5 text-slate-600">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
-            <span className="font-medium">Status:</span>
+          <div className="flex items-center space-x-2 text-sand-700">
+            <Filter className="w-3.5 h-3.5 text-forest-500" />
+            <span className="font-semibold text-forest">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="py-1 px-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none font-medium"
+              className="py-1.5 px-2.5 text-xs font-medium fs-input"
             >
               <option value="">All Statuses</option>
               <option value="Pending">Pending</option>
@@ -201,12 +207,12 @@ export const CorrectiveActionsPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-center space-x-1.5 text-slate-600">
-            <span className="font-medium">Priority:</span>
+          <div className="flex items-center space-x-2 text-sand-700">
+            <span className="font-semibold text-forest">Priority:</span>
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="py-1 px-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none font-medium"
+              className="py-1.5 px-2.5 text-xs font-medium fs-input"
             >
               <option value="">All Priorities</option>
               <option value="Critical">Critical</option>
@@ -216,25 +222,25 @@ export const CorrectiveActionsPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-center space-x-1.5 text-slate-600">
-            <span className="font-medium">Assignee:</span>
+          <div className="flex items-center space-x-2 text-sand-700">
+            <span className="font-semibold text-forest">Assignee:</span>
             <input
               type="text"
               value={assignedFilter}
               onChange={(e) => setAssignedFilter(e.target.value)}
               placeholder="Filter by owner..."
-              className="py-1 px-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none w-36"
+              className="py-1.5 px-2.5 text-xs w-40 fs-input"
             />
           </div>
 
-          <label className="flex items-center space-x-1.5 text-slate-700 font-semibold cursor-pointer ml-2">
+          <label className="flex items-center space-x-1.5 text-rust-700 font-semibold cursor-pointer ml-1 select-none">
             <input
               type="checkbox"
               checked={overdueOnly}
               onChange={(e) => setOverdueOnly(e.target.checked)}
-              className="rounded text-red-600 focus:ring-red-500"
+              className="rounded border-sand-400 accent-electric-500 focus:ring-electric-500/30"
             />
-            <span className="text-red-700">Overdue Only</span>
+            <span>Overdue Only</span>
           </label>
         </div>
 
@@ -246,7 +252,7 @@ export const CorrectiveActionsPage: React.FC = () => {
               setAssignedFilter('');
               setOverdueOnly(false);
             }}
-            className="text-neutral-900 hover:text-neutral-950 font-semibold flex items-center space-x-1"
+            className="text-electric-700 hover:text-electric-600 font-semibold flex items-center space-x-1 transition"
           >
             <X className="w-3.5 h-3.5" />
             <span>Reset Filters</span>
@@ -254,24 +260,24 @@ export const CorrectiveActionsPage: React.FC = () => {
         )}
       </div>
 
-      {/* ACTIONS LIST */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+      {/* Actions List */}
+      <div className="fs-card overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-400">Loading corrective actions...</div>
+          <div className="p-8 text-center text-xs text-sand-600">Loading corrective actions...</div>
         ) : actions.length === 0 ? (
-          <div className="p-12 text-center text-xs text-slate-400">
+          <div className="p-12 text-center text-xs text-sand-600">
             No corrective actions match the selected criteria.
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-sand-200">
             {actions.map((act) => (
               <div
                 key={act.id}
-                className="p-5 hover:bg-slate-50/70 transition flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-5 hover:bg-sand-100/70 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-semibold text-forest bg-sand-100 border border-sand-300 px-2 py-0.5 rounded">
                       {act.id}
                     </span>
                     <PriorityBadge priority={act.priority} size="sm" />
@@ -279,7 +285,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                     {act.report_id && (
                       <button
                         onClick={() => setViewReportId(act.report_id!)}
-                        className="text-[11px] font-mono text-neutral-900 hover:underline flex items-center space-x-1"
+                        className="text-[11px] font-mono font-semibold text-forest hover:text-electric-700 hover:underline inline-flex items-center space-x-1 transition"
                       >
                         <span>Linked to {act.report_id}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -287,39 +293,42 @@ export const CorrectiveActionsPage: React.FC = () => {
                     )}
                   </div>
 
-                  <h4 className="text-xs font-bold text-slate-900">{act.description}</h4>
+                  <h4 className="text-[13px] font-bold text-forest leading-snug">{act.description}</h4>
 
                   {act.completion_notes && (
-                    <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg p-2 text-[11px]">
-                      <strong>Completion Signoff:</strong> {act.completion_notes}
+                    <div className="bg-forest-50 text-forest-700 border border-forest-200 rounded-lg p-2.5 text-[11.5px]">
+                      <strong className="text-forest">Completion Signoff:</strong> {act.completion_notes}
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 pt-1">
+                  <div className="flex flex-wrap items-center gap-4 text-[11.5px] text-sand-700 pt-0.5">
                     <span className="flex items-center">
-                      <User className="w-3.5 h-3.5 mr-1 text-slate-400" />
-                      Owner: <strong className="text-slate-700 ml-1">{act.assigned_to}</strong>
+                      <User className="w-3.5 h-3.5 mr-1 text-forest-500" />
+                      Owner: <strong className="text-forest ml-1">{act.assigned_to}</strong>
                     </span>
                     <span className="flex items-center">
-                      <Calendar className="w-3.5 h-3.5 mr-1 text-slate-400" />
-                      Due Date: <strong className={`ml-1 ${act.is_overdue ? 'text-red-600 font-bold' : 'text-slate-700'}`}>{new Date(act.due_date).toLocaleDateString()}</strong>
+                      <Calendar className="w-3.5 h-3.5 mr-1 text-forest-500" />
+                      Due Date:{' '}
+                      <strong className={`ml-1 ${act.is_overdue ? 'text-rust-600 font-bold' : 'text-forest'}`}>
+                        {new Date(act.due_date).toLocaleDateString()}
+                      </strong>
                     </span>
                     {act.completed_at && (
-                      <span className="text-emerald-700">
+                      <span className="text-forest-600 font-medium">
                         Completed on: {new Date(act.completed_at).toLocaleDateString()}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Status Update & Mark Completed Action */}
+                {/* Status Update & Completion */}
                 <div className="flex items-center space-x-2.5 shrink-0">
                   {act.status !== 'Completed' ? (
                     <>
                       <select
                         value={act.status}
                         onChange={(e) => handleStatusQuickChange(act.id, e.target.value as ActionStatus)}
-                        className="text-xs py-1.5 px-2 bg-slate-50 border border-slate-300 rounded-lg font-medium outline-none"
+                        className="text-xs py-1.5 px-2.5 font-medium fs-input"
                       >
                         <option value="Pending">Pending</option>
                         <option value="In Progress">In Progress</option>
@@ -327,15 +336,15 @@ export const CorrectiveActionsPage: React.FC = () => {
 
                       <button
                         onClick={() => setCompletingAction(act)}
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
+                        className="px-3.5 py-1.5 text-xs fs-btn-primary inline-flex items-center space-x-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Sign-off Complete</span>
                       </button>
                     </>
                   ) : (
-                    <span className="text-xs font-bold text-emerald-700 flex items-center">
-                      <CheckCircle2 className="w-4 h-4 mr-1 text-emerald-600" />
+                    <span className="text-xs font-bold text-forest-600 inline-flex items-center bg-forest-50 border border-forest-200 px-3 py-1.5 rounded-lg">
+                      <CheckCircle2 className="w-4 h-4 mr-1.5 text-forest" />
                       Remediated
                     </span>
                   )}
@@ -348,42 +357,44 @@ export const CorrectiveActionsPage: React.FC = () => {
 
       {/* Modal: Sign-off Completion */}
       {completingAction && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-slate-200">
-            <h3 className="text-sm font-bold text-slate-900">
-              Sign Off Action Completion — {completingAction.id}
-            </h3>
-            <p className="text-xs text-slate-500">
-              Record physical inspection findings or engineering repairs completed before formally marking this action remediated.
-            </p>
+        <div className="fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="bg-sand-50 rounded-xl shadow-modal max-w-md w-full border border-sand-300 overflow-hidden">
+            <div className="bg-forest text-sand px-6 py-4 border-b border-forest-700">
+              <h3 className="text-sm font-bold text-sand">
+                Sign Off Action Completion — {completingAction.id}
+              </h3>
+              <p className="text-xs text-sand/70 mt-0.5">
+                Record physical verification findings before marking remediated.
+              </p>
+            </div>
 
-            <form onSubmit={handleMarkCompleted} className="space-y-3">
+            <form onSubmit={handleMarkCompleted} className="p-6 space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  Completion Notes / Verification Evidence <span className="text-red-500">*</span>
+                <label className="text-xs font-semibold text-forest block mb-1.5">
+                  Completion Notes / Verification Evidence <span className="text-rust-600">*</span>
                 </label>
                 <textarea
                   value={completionNotes}
                   onChange={(e) => setCompletionNotes(e.target.value)}
                   placeholder="e.g. Flange rebuilt, mechanical seal kit installed, hydro-tested without leaks on Oct 28..."
                   rows={3}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 fs-input"
                   required
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-sand-200">
                 <button
                   type="button"
                   onClick={() => setCompletingAction(null)}
-                  className="px-3.5 py-1.5 text-xs rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold"
+                  className="px-3.5 py-2 text-xs fs-btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingCompletion}
-                  className="px-4 py-1.5 text-xs rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold shadow-xs"
+                  className="px-4 py-2 text-xs fs-btn-primary"
                 >
                   {savingCompletion ? 'Saving...' : 'Confirm Sign-off'}
                 </button>
@@ -395,68 +406,70 @@ export const CorrectiveActionsPage: React.FC = () => {
 
       {/* Modal: New Action Form */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900">
-              Create New Corrective Action
-            </h3>
-            <p className="text-xs text-slate-500">
-              Assign a dedicated task to resolve an unsafe condition, repair damaged equipment, or deliver compliance training.
-            </p>
+        <div className="fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="bg-sand-50 rounded-xl shadow-modal max-w-lg w-full border border-sand-300 overflow-hidden">
+            <div className="bg-forest text-sand px-6 py-4 border-b border-forest-700">
+              <h3 className="text-base font-bold text-sand">
+                Create New Corrective Action
+              </h3>
+              <p className="text-xs text-sand/70 mt-0.5">
+                Assign a task to resolve an unsafe condition, repair equipment, or deliver training.
+              </p>
+            </div>
 
-            <form onSubmit={handleCreateAction} className="space-y-3.5">
+            <form onSubmit={handleCreateAction} className="p-6 space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
-                  Action Description <span className="text-red-500">*</span>
+                <label className="text-xs font-semibold text-forest block mb-1.5">
+                  Action Description <span className="text-rust-600">*</span>
                 </label>
                 <textarea
                   value={desc}
                   onChange={(e) => setDesc(e.target.value)}
                   placeholder="e.g. Replace defective mechanical seal and install stainless steel containment pan..."
                   rows={3}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                  className="w-full text-xs p-2.5 fs-input"
                   required
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Assigned Person or Team <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
+                    Assigned Person or Team <span className="text-rust-600">*</span>
                   </label>
                   <input
                     type="text"
                     value={assignedTo}
                     onChange={(e) => setAssignedTo(e.target.value)}
                     placeholder="e.g. Mechanical Reliability Team"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                    className="w-full text-xs p-2.5 fs-input"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Due Date <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
+                    Due Date <span className="text-rust-600">*</span>
                   </label>
                   <input
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                    className="w-full text-xs p-2.5 fs-input"
                     required
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
                     Priority
                   </label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as Priority)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none font-medium"
+                    className="w-full text-xs p-2.5 font-medium fs-input"
                   >
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
@@ -466,7 +479,7 @@ export const CorrectiveActionsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className="text-xs font-semibold text-forest block mb-1.5">
                     Linked Report ID (Optional)
                   </label>
                   <input
@@ -474,23 +487,23 @@ export const CorrectiveActionsPage: React.FC = () => {
                     value={reportId}
                     onChange={(e) => setReportId(e.target.value)}
                     placeholder="e.g. RPT-001"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-neutral-400 outline-none"
+                    className="w-full text-xs p-2.5 font-mono fs-input"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-sand-200">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  className="px-4 py-2 text-xs fs-btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs"
+                  className="px-5 py-2 text-xs fs-btn-primary"
                 >
                   {creating ? 'Saving...' : 'Assign Action'}
                 </button>

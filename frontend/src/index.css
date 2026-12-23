@@ -4,23 +4,62 @@
 
 @layer base {
   body {
-    @apply bg-white text-neutral-800 antialiased;
+    @apply bg-sand text-forest antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.22);
+    color: #1F3D2B;
   }
 }
 
-/* Custom scrollbar for data tables and timelines */
+/* Refined focus and form styling across the portal */
+@layer components {
+  .fs-card {
+    @apply bg-sand-50 border border-sand-300 rounded-xl shadow-card transition-all duration-200;
+  }
+
+  .fs-input {
+    @apply bg-white/80 border border-sand-300 rounded-lg text-forest placeholder-sand-500 transition-all duration-150 focus:bg-white focus:outline-none focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20;
+  }
+
+  .fs-btn-primary {
+    @apply bg-forest text-sand hover:bg-forest-700 active:bg-forest-900 rounded-lg font-semibold shadow-card transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-electric-500/35 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .fs-btn-secondary {
+    @apply bg-sand-50 text-forest border border-sand-300 hover:bg-sand-100 hover:border-sand-400 rounded-lg font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-electric-500/25;
+  }
+}
+
+/* Custom scrollbar harmonious with Forest & Sand */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #E8DCC4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
-  border-radius: 3px;
+  background: #B8A788;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: #1F3D2B;
+}
+
+/* Dark forest scrollbar inside sidebar */
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: #1F3D2B;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #315E43;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #417155;
 }

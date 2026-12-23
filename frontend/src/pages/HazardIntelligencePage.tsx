@@ -6,32 +6,16 @@ import {
   BrainCircuit,
   Wrench,
   MapPin,
-  Clock,
-  Layers,
-  ArrowRight,
-  ShieldAlert,
   Flame,
-  AlertTriangle,
-  Calendar,
   Sparkles
 } from 'lucide-react';
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-  Cell
-} from 'recharts';
 
 export const HazardIntelligencePage: React.FC = () => {
   const navigate = useNavigate();
   const [analytics, setAnalytics] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [daysWindow, setDaysWindow] = useState(60);
-  const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [selectedCategory] = useState<string>('');
 
   const [inspectReportId, setInspectReportId] = useState<string | null>(null);
 
@@ -52,25 +36,25 @@ export const HazardIntelligencePage: React.FC = () => {
   }, [daysWindow, selectedCategory]);
 
   return (
-    <div className="space-y-7 pb-16">
+    <div className="space-y-7 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-bold tracking-tight text-forest">
             Hazard Intelligence & Pattern Discovery
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-sand-700 mt-1">
             Macro-level organizational weak-signal synthesis, recurring equipment patterns, and emerging risk clusters.
           </p>
         </div>
 
         {/* Time Window Filter */}
-        <div className="flex items-center space-x-2 text-xs">
-          <span className="text-slate-500 font-medium">Window:</span>
+        <div className="flex items-center space-x-2 text-xs shrink-0">
+          <span className="text-sand-700 font-semibold">Window:</span>
           <select
             value={daysWindow}
             onChange={(e) => setDaysWindow(Number(e.target.value))}
-            className="py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-neutral-400 outline-none shadow-2xs"
+            className="py-2 px-3 text-xs font-semibold fs-input"
           >
             <option value={30}>Past 30 Days</option>
             <option value={60}>Past 60 Days</option>
@@ -80,20 +64,20 @@ export const HazardIntelligencePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Scientific Framework Banner */}
-      <div className="bg-white border border-neutral-200 text-neutral-900 p-5 rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start space-x-3.5">
-          <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-700 shrink-0 mt-0.5">
+      {/* Scientific Framework Banner — Executive Forest Green Anchor */}
+      <div className="bg-forest text-sand border border-forest-700 p-6 rounded-xl shadow-card flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="flex items-start space-x-4">
+          <div className="w-11 h-11 rounded-lg bg-forest-700 border border-sand/25 flex items-center justify-center text-sand shrink-0 mt-0.5">
             <BrainCircuit className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-neutral-900 flex items-center space-x-2">
+            <h3 className="text-sm font-bold text-sand flex flex-wrap items-center gap-2">
               <span>Heinrich / Bird Safety Pyramid Weak-Signal Correlation</span>
-              <span className="text-[10px] px-2 py-0.5 bg-neutral-100 text-neutral-700 rounded border border-neutral-200 font-medium">
+              <span className="text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 bg-forest-900/70 text-sand border border-electric-500/60 rounded font-semibold">
                 Decision Support
               </span>
             </h3>
-            <p className="text-xs text-neutral-500 mt-1 max-w-2xl leading-relaxed">
+            <p className="text-xs text-sand/75 mt-1.5 max-w-2xl leading-relaxed">
               Industrial safety literature shows that major severe events are typically preceded by numerous unaddressed unsafe conditions and near-misses. SIF Sentinel extracts and clusters these weak signals before chronic degradation deepens.
             </p>
           </div>
@@ -101,7 +85,7 @@ export const HazardIntelligencePage: React.FC = () => {
 
         <button
           onClick={() => navigate('/chains')}
-          className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-semibold shrink-0 transition"
+          className="px-4 py-2.5 bg-sand text-forest hover:bg-sand-50 rounded-lg text-xs font-bold shrink-0 transition self-start md:self-auto"
         >
           View Escalation Chains →
         </button>
@@ -110,167 +94,188 @@ export const HazardIntelligencePage: React.FC = () => {
       {/* Grid: 3 Pattern Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Card 1: Top Recurring Hazard Categories */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div className="fs-card p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+            <div className="flex items-center space-x-2.5 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-rust-50 border border-rust-200 text-rust-600 flex items-center justify-center shrink-0">
                 <Flame className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-forest">
                 Top Recurring Hazards
               </h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-sand-600 mb-4 leading-relaxed">
               Most frequent hazard classifications reported over the selected time window.
             </p>
 
-            <div className="space-y-2.5">
-              {analytics?.top_hazards?.slice(0, 5).map((hz: any, i: number) => (
-                <div
-                  key={hz.name}
-                  onClick={() => navigate(`/incidents?hazard=${encodeURIComponent(hz.name)}`)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-neutral-100 border border-slate-200/80 cursor-pointer transition"
-                >
-                  <div className="flex items-center space-x-2 text-xs font-medium text-slate-800 truncate">
-                    <span className="font-mono text-[10px] text-slate-400 w-4">#{i + 1}</span>
-                    <span className="truncate">{hz.name}</span>
+            {loading ? (
+              <div className="py-6 text-center text-xs text-sand-600">Loading hazards...</div>
+            ) : (
+              <div className="space-y-2">
+                {analytics?.top_hazards?.slice(0, 5).map((hz: any, i: number) => (
+                  <div
+                    key={hz.name}
+                    onClick={() => navigate(`/incidents?hazard=${encodeURIComponent(hz.name)}`)}
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-sand-100/70 hover:bg-sand-100 border border-sand-300 hover:border-forest-300 cursor-pointer transition"
+                  >
+                    <div className="flex items-center space-x-2 text-xs font-medium text-forest min-w-0">
+                      <span className="font-mono text-[10.5px] text-sand-600 w-5 shrink-0">#{i + 1}</span>
+                      <span className="truncate">{hz.name}</span>
+                    </div>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-rust-50 text-rust-700 border border-rust-200 whitespace-nowrap shrink-0">
+                      {hz.count} reports
+                    </span>
                   </div>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">
-                    {hz.count} reports
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="mt-5 pt-3 border-t border-sand-200 text-[11px] text-sand-600 flex items-center justify-between">
             <span>Traceable to database records</span>
-            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
+            <button
+              onClick={() => navigate('/incidents')}
+              className="text-forest hover:text-electric-700 font-semibold transition"
+            >
               Drill Down →
-            </span>
+            </button>
           </div>
         </div>
 
         {/* Card 2: Recurring Equipment Hotspots */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div className="fs-card p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-900 flex items-center justify-center">
+            <div className="flex items-center space-x-2.5 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-sand-100 border border-sand-300 text-forest flex items-center justify-center shrink-0">
                 <Wrench className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-forest">
                 Equipment Tag Patterns
               </h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-sand-600 mb-4 leading-relaxed">
               Machinery and assets with multiple correlated unsafe condition observations.
             </p>
 
-            <div className="space-y-2.5">
-              {analytics?.top_equipment?.slice(0, 5).map((eq: any, i: number) => (
-                <div
-                  key={eq.name}
-                  onClick={() => navigate(`/incidents?search=${encodeURIComponent(eq.name)}`)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-neutral-100 border border-slate-200/80 cursor-pointer transition"
-                >
-                  <div className="flex items-center space-x-2 text-xs font-medium text-slate-800 truncate">
-                    <span className="font-mono text-[10px] text-slate-400 w-4">#{i + 1}</span>
-                    <span className="font-mono font-semibold text-slate-900 truncate">{eq.name}</span>
+            {loading ? (
+              <div className="py-6 text-center text-xs text-sand-600">Loading equipment...</div>
+            ) : (
+              <div className="space-y-2">
+                {analytics?.top_equipment?.slice(0, 5).map((eq: any, i: number) => (
+                  <div
+                    key={eq.name}
+                    onClick={() => navigate(`/incidents?search=${encodeURIComponent(eq.name)}`)}
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-sand-100/70 hover:bg-sand-100 border border-sand-300 hover:border-forest-300 cursor-pointer transition"
+                  >
+                    <div className="flex items-center space-x-2 text-xs min-w-0">
+                      <span className="font-mono text-[10.5px] text-sand-600 w-5 shrink-0">#{i + 1}</span>
+                      <span className="font-mono font-semibold text-forest truncate">{eq.name}</span>
+                    </div>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-forest-50 text-forest border border-forest-200 whitespace-nowrap shrink-0">
+                      {eq.count} logs
+                    </span>
                   </div>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-800">
-                    {eq.count} logs
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="mt-5 pt-3 border-t border-sand-200 text-[11px] text-sand-600 flex items-center justify-between">
             <span>Target for preventive overhaul</span>
-            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/chains')}>
+            <button
+              onClick={() => navigate('/chains')}
+              className="text-forest hover:text-electric-700 font-semibold transition"
+            >
               Inspect Chains →
-            </span>
+            </button>
           </div>
         </div>
 
-        {/* Card 3: Location Clustered Risk */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        {/* Card 3: Location Risk Density */}
+        <div className="fs-card p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+            <div className="flex items-center space-x-2.5 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-electric-50 border border-electric-200 text-electric-700 flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-forest">
                 Location Risk Density
               </h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-sand-600 mb-4 leading-relaxed">
               Building departments and plants generating recurring safety observations.
             </p>
 
-            <div className="space-y-2.5">
-              {analytics?.top_locations?.slice(0, 5).map((loc: any, i: number) => (
-                <div
-                  key={loc.name}
-                  onClick={() => navigate(`/incidents?search=${encodeURIComponent(loc.name)}`)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-purple-50/70 border border-slate-200/80 cursor-pointer transition"
-                >
-                  <div className="flex items-center space-x-2 text-xs font-medium text-slate-800 truncate">
-                    <span className="font-mono text-[10px] text-slate-400 w-4">#{i + 1}</span>
-                    <span className="truncate">{loc.name}</span>
+            {loading ? (
+              <div className="py-6 text-center text-xs text-sand-600">Loading locations...</div>
+            ) : (
+              <div className="space-y-2">
+                {analytics?.top_locations?.slice(0, 5).map((loc: any, i: number) => (
+                  <div
+                    key={loc.name}
+                    onClick={() => navigate(`/incidents?search=${encodeURIComponent(loc.name)}`)}
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-sand-100/70 hover:bg-sand-100 border border-sand-300 hover:border-electric-400 cursor-pointer transition"
+                  >
+                    <div className="flex items-center space-x-2 text-xs font-medium text-forest min-w-0">
+                      <span className="font-mono text-[10.5px] text-sand-600 w-5 shrink-0">#{i + 1}</span>
+                      <span className="truncate">{loc.name}</span>
+                    </div>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-electric-50 text-electric-700 border border-electric-200 whitespace-nowrap shrink-0">
+                      {loc.count} reports
+                    </span>
                   </div>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
-                    {loc.count} reports
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="mt-5 pt-3 border-t border-sand-200 text-[11px] text-sand-600 flex items-center justify-between">
             <span>Spatial density metrics</span>
-            <span className="text-neutral-900 font-semibold cursor-pointer" onClick={() => navigate('/incidents')}>
+            <button
+              onClick={() => navigate('/incidents')}
+              className="text-forest hover:text-electric-700 font-semibold transition"
+            >
               Filter Area →
-            </span>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Emerging Hazard Patterns (Last 14 Days) */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
-        <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
+      {/* Emerging Hazard Signals */}
+      <div className="fs-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-sand-200">
+          <div className="flex items-center space-x-3">
+            <div className="w-9 h-9 rounded-lg bg-ochre-50 border border-ochre-200 text-ochre-600 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-forest">
                 Recently Emerging Hazard Signals (Past 14 Days)
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-sand-600 mt-0.5">
                 Emerging trends that may require prompt attention before patterns become systemic.
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">
+          <span className="text-[11px] font-semibold px-2.5 py-1 bg-ochre-50 text-ochre-700 border border-ochre-200 rounded-md">
             Early Warning Indicators
           </span>
         </div>
 
         {analytics?.emerging_hazards && analytics.emerging_hazards.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {analytics.emerging_hazards.map((em: any) => (
-              <div key={em.name} className="p-3.5 bg-amber-50/40 border border-amber-200/80 rounded-xl">
-                <span className="text-xs font-bold text-slate-800 block truncate">{em.name}</span>
-                <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-lg font-bold text-amber-700">{em.recent_count}</span>
-                  <span className="text-[10px] text-slate-500 font-medium">New in 14d</span>
+              <div key={em.name} className="p-4 bg-sand-100/70 border border-sand-300 rounded-lg hover:border-ochre-200 transition">
+                <span className="text-xs font-bold text-forest block truncate">{em.name}</span>
+                <div className="mt-2.5 flex items-baseline justify-between">
+                  <span className="text-2xl font-bold text-ochre-700 font-mono">{em.recent_count}</span>
+                  <span className="text-[10.5px] text-sand-600 font-medium">New in 14d</span>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-6 text-xs text-slate-400">
+          <div className="text-center py-8 text-xs text-sand-600">
             No anomalous emerging signals in the past 14 days.
           </div>
         )}

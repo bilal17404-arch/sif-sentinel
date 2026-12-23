@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
-import { SafetyReport, Priority, IncidentStatus, ReportCategory } from '../types';
+import { SafetyReport, ReportCategory } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { PriorityBadge } from '../components/PriorityBadge';
 import { IncidentDetailModal } from '../components/IncidentDetailModal';
@@ -18,9 +18,7 @@ import {
   Eye,
   Trash2,
   AlertCircle,
-  Wrench,
-  MapPin,
-  Calendar
+  Wrench
 } from 'lucide-react';
 
 const REPORT_CATEGORIES: ReportCategory[] = [
@@ -138,39 +136,41 @@ export const IncidentHistoryPage: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-10">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">Incident Management Records</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-forest">
+            Incident Management Records
+          </h2>
+          <p className="text-[13px] text-sand-700 mt-1">
             Searchable, audit-logged archive of all workplace observations with full lifecycle tracking.
           </p>
         </div>
-        <div className="flex items-center space-x-2.5">
+        <div className="flex items-center space-x-2.5 shrink-0">
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-2xs transition"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs fs-btn-secondary"
           >
-            <Download className="w-3.5 h-3.5 text-slate-500" />
+            <Download className="w-3.5 h-3.5 text-forest-500" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={() => fetchReports()}
-            className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-2xs transition"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs fs-btn-secondary"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+            <RefreshCw className="w-3.5 h-3.5 text-forest-500" />
             <span>Reload</span>
           </button>
         </div>
       </div>
 
-      {/* SEARCH AND FILTERS BAR */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs space-y-3">
+      {/* Search and Filters Bar */}
+      <div className="fs-card p-5 space-y-3.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Free Text Search */}
           <div className="lg:col-span-2 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-sand-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -179,7 +179,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Search title, equipment (e.g. Pump M-03), location, report ID..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
+              className="w-full pl-9 pr-3 py-2 text-xs fs-input"
             />
           </div>
 
@@ -191,7 +191,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setReportCategory(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
+              className="w-full py-2 px-3 text-xs fs-input"
             >
               <option value="">All Categories</option>
               {REPORT_CATEGORIES.map((c) => (
@@ -208,7 +208,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setPriority(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
+              className="w-full py-2 px-3 text-xs fs-input"
             >
               <option value="">All Priorities</option>
               <option value="Critical">Critical</option>
@@ -226,7 +226,7 @@ export const IncidentHistoryPage: React.FC = () => {
                 setStatus(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-neutral-400 outline-none"
+              className="w-full py-2 px-3 text-xs fs-input"
             >
               <option value="">All Statuses</option>
               <option value="Open">Open</option>
@@ -238,19 +238,19 @@ export const IncidentHistoryPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Secondary Filter Row: Hazard Category, Sort, Clear */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
+        {/* Secondary Filter Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-sand-200 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center space-x-1.5 text-slate-500">
-              <Filter className="w-3.5 h-3.5 text-slate-400" />
-              <span className="font-medium">Hazard:</span>
+            <div className="flex items-center space-x-2 text-sand-700">
+              <Filter className="w-3.5 h-3.5 text-forest-500" />
+              <span className="font-semibold text-forest">Hazard:</span>
               <select
                 value={hazardCategory}
                 onChange={(e) => {
                   setHazardCategory(e.target.value);
                   setPage(1);
                 }}
-                className="py-1 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none"
+                className="py-1.5 px-2.5 text-xs fs-input"
               >
                 <option value="">All Hazard Classifications</option>
                 {HAZARD_CATEGORIES.map((h) => (
@@ -259,8 +259,8 @@ export const IncidentHistoryPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="flex items-center space-x-1.5 text-slate-500">
-              <span className="font-medium">Sort:</span>
+            <div className="flex items-center space-x-2 text-sand-700">
+              <span className="font-semibold text-forest">Sort:</span>
               <select
                 value={`${sortBy}-${sortOrder}`}
                 onChange={(e) => {
@@ -268,7 +268,7 @@ export const IncidentHistoryPage: React.FC = () => {
                   setSortBy(sb);
                   setSortOrder(so);
                 }}
-                className="py-1 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none"
+                className="py-1.5 px-2.5 text-xs fs-input"
               >
                 <option value="observed_at-desc">Observed: Newest First</option>
                 <option value="observed_at-asc">Observed: Oldest First</option>
@@ -281,7 +281,7 @@ export const IncidentHistoryPage: React.FC = () => {
           {hasActiveFilters && (
             <button
               onClick={handleClearFilters}
-              className="text-xs text-neutral-900 hover:text-neutral-950 font-semibold flex items-center space-x-1"
+              className="text-xs text-electric-700 hover:text-electric-600 font-semibold flex items-center space-x-1 transition"
             >
               <X className="w-3.5 h-3.5" />
               <span>Clear Filters</span>
@@ -290,94 +290,98 @@ export const IncidentHistoryPage: React.FC = () => {
         </div>
       </div>
 
-      {/* DATA TABLE CONTAINER */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+      {/* Data Table Container */}
+      <div className="fs-card overflow-hidden">
         {loading ? (
           <TableSkeleton rows={8} />
         ) : reports.length === 0 ? (
-          <EmptyState
-            title="No Incident Records Found"
-            description="No safety reports match your active search and filter criteria."
-            action={
-              hasActiveFilters ? (
-                <button
-                  onClick={handleClearFilters}
-                  className="px-4 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold"
-                >
-                  Clear All Filters
-                </button>
-              ) : undefined
-            }
-          />
+          <div className="p-6">
+            <EmptyState
+              title="No Incident Records Found"
+              description="No safety reports match your active search and filter criteria."
+              action={
+                hasActiveFilters ? (
+                  <button
+                    onClick={handleClearFilters}
+                    className="px-4 py-2 text-xs fs-btn-primary"
+                  >
+                    Clear All Filters
+                  </button>
+                ) : undefined
+              }
+            />
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold text-[10px] border-b border-slate-200">
+              <thead className="bg-sand-100 text-sand-700 uppercase tracking-[0.08em] font-semibold text-[10px] border-b border-sand-300">
                 <tr>
                   <th className="py-3 px-4">Report ID</th>
-                  <th className="py-3 px-4">Title & Description</th>
-                  <th className="py-3 px-4">Location / Area</th>
-                  <th className="py-3 px-4">Equipment</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Priority</th>
-                  <th className="py-3 px-4">Observed</th>
-                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-3">Title & Description</th>
+                  <th className="py-3 px-3">Location / Area</th>
+                  <th className="py-3 px-3">Equipment</th>
+                  <th className="py-3 px-3">Category</th>
+                  <th className="py-3 px-3">Priority</th>
+                  <th className="py-3 px-3">Observed</th>
+                  <th className="py-3 px-3">Status</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tbody className="divide-y divide-sand-200 text-forest">
                 {reports.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50/70 transition">
-                    <td className="py-3.5 px-4 font-mono font-bold text-slate-900">
+                  <tr key={r.id} className="hover:bg-sand-100/70 transition-colors">
+                    <td className="py-3 px-4 font-mono font-semibold text-forest whitespace-nowrap">
                       {r.id}
                       {r.is_synthetic && (
-                        <span className="block text-[9px] text-amber-600 font-sans font-medium">Demo</span>
+                        <span className="block text-[9.5px] text-ochre-700 font-sans font-semibold mt-0.5">
+                          Demo
+                        </span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 max-w-sm">
-                      <span className="font-semibold text-slate-900 block truncate">{r.title}</span>
-                      <p className="text-[11px] text-slate-500 line-clamp-1">{r.description}</p>
+                    <td className="py-3 px-3 max-w-[220px]">
+                      <span className="font-semibold text-forest block truncate">{r.title}</span>
+                      <p className="text-[11px] text-sand-600 line-clamp-1 mt-0.5">{r.description}</p>
                     </td>
-                    <td className="py-3.5 px-4 max-w-[160px]">
-                      <span className="text-slate-800 font-medium block truncate">{r.location}</span>
-                      <span className="text-[11px] text-slate-400 block truncate">{r.area}</span>
+                    <td className="py-3 px-3 max-w-[140px]">
+                      <span className="text-forest font-medium block truncate">{r.location}</span>
+                      <span className="text-[11px] text-sand-600 block truncate">{r.area}</span>
                     </td>
-                    <td className="py-3.5 px-4 whitespace-nowrap">
+                    <td className="py-3 px-3 whitespace-nowrap">
                       {r.equipment && r.equipment !== 'N/A' ? (
-                        <span className="inline-flex items-center font-mono text-[11px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">
-                          <Wrench className="w-3 h-3 mr-1 text-slate-400" />
+                        <span className="inline-flex items-center font-mono text-[11px] bg-sand-100 border border-sand-300 text-forest px-2 py-0.5 rounded">
+                          <Wrench className="w-3 h-3 mr-1 text-forest-500" />
                           {r.equipment}
                         </span>
                       ) : (
-                        <span className="text-slate-400 italic">—</span>
+                        <span className="text-sand-500 italic">—</span>
                       )}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className="text-slate-800 block">{r.report_category}</span>
-                      <span className="text-[11px] text-neutral-900 block">{r.hazard_category}</span>
+                      <span className="text-forest font-medium block">{r.report_category}</span>
+                      <span className="text-[11px] text-sand-600 block">{r.hazard_category}</span>
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <PriorityBadge priority={r.priority} size="sm" />
                     </td>
-                    <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-sand-700 whitespace-nowrap">
                       {new Date(r.observed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={r.status} size="sm" />
                     </td>
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                    <td className="py-3.5 px-5 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end space-x-2">
                         <button
                           onClick={() => setSelectedReportId(r.id)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-neutral-100 text-neutral-800 hover:bg-neutral-100 transition flex items-center space-x-1"
+                          className="px-2.5 py-1 text-xs fs-btn-secondary flex items-center space-x-1"
                         >
-                          <Eye className="w-3.5 h-3.5" />
+                          <Eye className="w-3.5 h-3.5 text-forest-500" />
                           <span>Details</span>
                         </button>
                         <button
                           onClick={() => setDeleteConfirmId(r.id)}
                           title="Archive/Delete Report"
-                          className="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+                          className="p-1.5 rounded-lg text-sand-600 hover:text-rust-700 hover:bg-rust-50 border border-transparent hover:border-rust-200 transition"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -390,30 +394,30 @@ export const IncidentHistoryPage: React.FC = () => {
           </div>
         )}
 
-        {/* PAGINATION BAR */}
+        {/* Pagination Bar */}
         {!loading && reports.length > 0 && (
-          <div className="px-6 py-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="px-6 py-3.5 border-t border-sand-200 bg-sand-100/60 flex flex-wrap items-center justify-between gap-3 text-xs text-sand-700">
             <div>
-              Showing <span className="font-semibold text-slate-800">{(page - 1) * pageSize + 1}</span> to{' '}
-              <span className="font-semibold text-slate-800">{Math.min(page * pageSize, total)}</span> of{' '}
-              <span className="font-semibold text-slate-800">{total}</span> records
+              Showing <span className="font-semibold text-forest">{(page - 1) * pageSize + 1}</span> to{' '}
+              <span className="font-semibold text-forest">{Math.min(page * pageSize, total)}</span> of{' '}
+              <span className="font-semibold text-forest">{total}</span> records
             </div>
 
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page <= 1}
-                className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 transition"
+                className="p-1.5 rounded-lg bg-sand-50 border border-sand-300 text-forest hover:bg-sand-100 disabled:opacity-40 transition"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-2 font-medium text-slate-700">
+              <span className="px-2 font-semibold text-forest">
                 Page {page} of {totalPages}
               </span>
               <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages}
-                className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 transition"
+                className="p-1.5 rounded-lg bg-sand-50 border border-sand-300 text-forest hover:bg-sand-100 disabled:opacity-40 transition"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -433,28 +437,29 @@ export const IncidentHistoryPage: React.FC = () => {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4 border border-slate-200">
-            <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
-              <AlertCircle className="w-6 h-6" />
+        <div className="fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="bg-sand-50 rounded-xl shadow-modal max-w-sm w-full p-6 space-y-4 border border-sand-300">
+            <div className="w-10 h-10 rounded-lg bg-rust-50 border border-rust-200 text-rust-600 flex items-center justify-center">
+              <AlertCircle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Confirm Incident Deletion</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Are you sure you want to delete report <span className="font-mono font-semibold">{deleteConfirmId}</span>? An audit log entry will be preserved.
+              <h3 className="text-sm font-bold text-forest">Confirm Incident Deletion</h3>
+              <p className="text-xs text-sand-700 mt-1.5 leading-relaxed">
+                Are you sure you want to delete report{' '}
+                <span className="font-mono font-semibold text-forest">{deleteConfirmId}</span>? An audit log entry will be preserved.
               </p>
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                className="px-3.5 py-2 text-xs fs-btn-secondary"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDeleteReport(deleteConfirmId)}
                 disabled={deleting}
-                className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-700 text-white"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-rust-600 hover:bg-rust-700 text-sand-50 transition"
               >
                 {deleting ? 'Deleting...' : 'Confirm Delete'}
               </button>
